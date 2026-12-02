@@ -1,0 +1,54 @@
+primary_name: "Ruixi Zhong"
+secondary_name: "钟睿熙"
+navbar_name: "Ruixi Zhong"
+
+positions:
+- name: Sun Yat-sen University
+  logo: /assets/images/badges/SYSU.png
+- name: Computer Science and Technology
+
+email: "zhongrx23@mail2.sysu.edu.cn"
+cv_link: /assets/files/Ruixi-Zhong-CV.pdf
+github: dysania-z
+
+short_bio_text_justify: false
+short_bio: >-
+  <p>
+    I am a student in Computer Science and Technology at Sun Yat-sen University.
+    I completed my B.E. in Computer Science and Technology at Hunan University
+    (GPA 3.75, rank 17/177), after starting in Biomedical Engineering.
+  </p>
+  <p>
+    I work on efficient inference for large language models: low-bit mixture-of-experts kernels,
+    hybrid attention, and speculative decoding. Recent projects include accelerating
+    MiMo-V2.6 on SGLang and implementing Qwen3.5 hybrid attention in a lightweight engine.
+  </p>
+  <p>
+    CET-6 603 · CET-4 623 · PETS-5 · CCF CSP 240
+  </p>
+
+portrait_url: /assets/images/photos/portrait.png
+
+education:
+- name: Sun Yat-sen University
+  logo: /assets/images/badges/SYSU.png
+  position: Computer Science and Technology
+  date: Sep. 2026 – present
+- name: Hunan University
+  logo: /assets/images/badges/HNU.png
+  position: B.E. in Computer Science and Technology
+  date: Sep. 2023 – Jun. 2026
+- name: Hunan University
+  logo: /assets/images/badges/HNU.png
+  position: Biomedical Engineering
+  date: Sep. 2022 – Jun. 2023
+
+awards:
+- name: First Prize, National College Student IoT Design Competition
+  date: 2024
+- name: CSC overseas exchange qualification (30 selected from 116 Project 211 universities)
+  date: 2024
+- name: First-class and Second-class Academic Scholarships, Hunan University
+  date: ""
+- name: Awards, University Sports Meet (shot put / long rope)
+  date: 2023

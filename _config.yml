@@ -1,0 +1,19 @@
+# Site settings
+title: Ruixi Zhong
+# Project site: https://dysania-z.github.io/Ruixi-Zhong.github.io/
+# If this repository is renamed to dysania-z.github.io, change baseurl to "".
+baseurl: "/Ruixi-Zhong.github.io"
+url: "https://dysania-z.github.io"
+
+# Build settings
+markdown: kramdown
+plugins:
+  - jekyll-email-protect
+
+timezone: Asia/Shanghai
+
+collections:
+  - publications
+  - news
+  - showcase
+  - posts

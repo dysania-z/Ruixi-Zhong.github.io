@@ -44,15 +44,8 @@ education:
   logo: /assets/images/badges/HNU.png
   position: B.E. in Computer Science and Technology
   position_zh: 计算机科学与技术 本科
-  date: Sep. 2023 – Jun. 2026
-  date_zh: 2023.09 – 2026.06
-- name: Hunan University
-  name_zh: 湖南大学
-  logo: /assets/images/badges/HNU.png
-  position: Biomedical Engineering
-  position_zh: 生物医学工程
-  date: Sep. 2022 – Jun. 2023
-  date_zh: 2022.09 – 2023.06
+  date: Sep. 2022 – Jun. 2026
+  date_zh: 2022.09 – 2026.06
 
 awards:
 - name: First Prize, National College Student IoT Design Competition

@@ -48,6 +48,12 @@ education:
   date_zh: 2022.09 – 2026.06
 
 awards:
+- name: First Prize, National College Student IoT Design Competition
+  name_zh: 全国大学生物联网设计竞赛一等奖
+  date: 2024
+- name: CSC overseas exchange qualification (30 selected from 116 Project 211 universities)
+  name_zh: 国家留学基金委公派交流资格（全国 30 人 / 116 所 211 院校遴选）
+  date: 2024
 - name: First- and Second-class Academic Scholarships, Sun Yat-sen University and Hunan University
   name_zh: 中山大学、湖南大学一二等学业奖学金若干
   date: ""

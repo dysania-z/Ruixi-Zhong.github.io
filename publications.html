@@ -10,6 +10,11 @@ body_attr: >-
 
 <div class="row">
     <div class="col-12 col-lg-10">
+        {% if pubs_by_year.size == 0 %}
+        <div class="my-3 p-5 bg-white shadow-sm rounded-xl text-center">
+            <p class="h4 mb-0 font-weight-normal"><span class="lang-en">Coming soon 😉</span><span class="lang-zh">敬请期待😉</span></p>
+        </div>
+        {% endif %}
         {% for year in pubs_by_year %}
         {% assign num_papers = year.items | size %}
         <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>

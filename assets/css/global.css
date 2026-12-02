@@ -55,6 +55,14 @@ h1, h2, h3, h4, h5, h6,
     line-break: unset;
 }
 
+.edu-logo {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+}
+
 .no-break {
     white-space: nowrap;
 }

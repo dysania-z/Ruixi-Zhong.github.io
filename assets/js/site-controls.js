@@ -20,25 +20,53 @@
         relayoutMasonry();
     }
 
+    function layoutAllMasonry() {
+        if (!window.jQuery) {
+            return;
+        }
+        var $ = window.jQuery;
+        // The education card is its own Masonry (data-masonry) nested inside
+        // the homepage grid. Layout the inner one first so its height is
+        // current before the outer grid measures the card.
+        var nodes = $("[data-masonry], .grid").toArray().filter(function (el) {
+            return !!$(el).data("masonry");
+        });
+        nodes.sort(function (a, b) {
+            if (a.contains(b)) {
+                return 1;
+            }
+            if (b.contains(a)) {
+                return -1;
+            }
+            return 0;
+        });
+        nodes.forEach(function (el) {
+            $(el).masonry("layout");
+        });
+    }
+
     function relayoutMasonry() {
         if (!window.jQuery) {
             return;
         }
         var run = function () {
-            window.jQuery(".grid").each(function () {
-                var grid = window.jQuery(this);
-                if (grid.data("masonry")) {
-                    grid.masonry("layout");
-                }
-            });
+            layoutAllMasonry();
         };
         window.requestAnimationFrame(function () {
             run();
             window.setTimeout(run, 60);
             window.setTimeout(run, 280);
+            // Masonry animates for 0.4s. Measure again after that animation,
+            // and once more in case the CJK font finishes swapping late.
+            window.setTimeout(run, 500);
+            window.setTimeout(run, 1000);
         });
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(run);
+        }
+        if (document.fonts && document.fonts.load) {
+            var family = document.documentElement.classList.contains("lang-active-zh") ? "Noto Sans SC" : "Lato";
+            document.fonts.load('16px "' + family + '"').then(run);
         }
     }
 

@@ -8,8 +8,8 @@ Live site: https://dysania-z.github.io/Ruixi-Zhong.github.io/
 
 - Profile, education, and awards: `_data/profile.yml`
 - News: `_news/`
-- Projects: `projects.html`
-- Portrait: `assets/images/photos/portrait.png`
+- Projects: `_showcase/`
+- Portrait: `assets/images/photos/portrait.jpg`
 - CV: `assets/files/Ruixi-Zhong-CV.pdf`
 
 ## Preview locally

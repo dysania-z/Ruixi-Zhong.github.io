@@ -29,7 +29,7 @@
                 <div class="row small">
                     <div class="col text-center">
                         {% for position in site.data.profile.positions %}
-                        <span class="i18n-en">{{ position.name }}</span><span class="i18n-zh">{{ position.name_zh | default: position.name }}</span><br/>
+                        <span class="lang-en">{{ position.name }}</span><span class="lang-zh">{{ position.name_zh | default: position.name }}</span><br/>
                         {% endfor %}
                     </div>
                 </div>

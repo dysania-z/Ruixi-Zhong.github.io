@@ -6,8 +6,8 @@ positions:
 - name: Sun Yat-sen University
   name_zh: 中山大学
   logo: /assets/images/badges/SYSU.png
-- name: Computer Science and Technology
-  name_zh: 计算机科学与技术
+- name: Graduate Student
+  name_zh: 研究生
 
 email: "zhongrx23@mail2.sysu.edu.cn"
 cv_link: /assets/files/Ruixi-Zhong-CV.pdf
@@ -15,23 +15,18 @@ github: dysania-z
 
 short_bio_text_justify: false
 short_bio: >-
-  <div class="i18n-en"><p>
-    I am a student in Computer Science and Technology at Sun Yat-sen University.
-    I completed my B.E. in Computer Science and Technology at Hunan University
-    (GPA 3.75, rank 17/177), after starting in Biomedical Engineering.
+  <div class="lang-en"><p>
+    I am a graduate student in Computer Science and Technology at Sun Yat-sen University.
+    I received my B.E. in Computer Science and Technology from Hunan University.
   </p><p>
-    I work on efficient inference for large language models: low-bit mixture-of-experts kernels,
-    hybrid attention, and speculative decoding. Recent projects include accelerating
-    MiMo-V2.6 on SGLang and implementing Qwen3.5 hybrid attention in a lightweight engine.
-  </p><p>
-    CET-6 603 · CET-4 623 · PETS-5 · CCF CSP 240
+    My current research is on accelerating large-model inference, with a focus on inference-framework optimization and GPU performance.
+    I have hands-on experience across the execution path, from engine scheduling and operator execution to GPU memory access and multi-GPU communication.
+    I mainly develop in C++, Python, and CUDA, and I follow the internals of inference frameworks such as SGLang and vLLM.
   </p></div>
-  <div class="i18n-zh"><p>
-    我目前在中山大学学习计算机科学与技术。本科毕业于湖南大学计算机科学与技术专业（GPA 3.75，排名 17/177），入学时就读生物医学工程。
+  <div class="lang-zh"><p>
+    我目前是中山大学计算机科学与技术专业的研究生，本科毕业于湖南大学计算机科学与技术专业。
   </p><p>
-    我的方向是大语言模型的高效推理，包括低比特混合专家内核、混合注意力和投机解码。近期工作包括在 SGLang 上加速 MiMo-V2.6，以及在轻量推理引擎中实现 Qwen3.5 的混合注意力。
-  </p><p>
-    CET-6 603 · CET-4 623 · PETS-5 · CCF CSP 240
+    目前我主要研究大模型推理加速，重点关注推理框架优化和 GPU 性能优化。从推理引擎调度、算子执行，到 GPU 访存和多卡通信，整个执行链路我都有相应的实践经验。开发上我主要使用 C++、Python 和 CUDA，也持续关注 SGLang、vLLM 等推理框架的底层实现。
   </p></div>
 
 portrait_url: /assets/images/photos/portrait.jpg
@@ -40,8 +35,8 @@ education:
 - name: Sun Yat-sen University
   name_zh: 中山大学
   logo: /assets/images/badges/SYSU.png
-  position: Computer Science and Technology
-  position_zh: 计算机科学与技术
+  position: Graduate Student, Computer Science and Technology
+  position_zh: 计算机科学与技术 研究生
   date: Sep. 2026 – present
   date_zh: 2026.09 – 至今
 - name: Hunan University
@@ -69,6 +64,3 @@ awards:
 - name: First-class and Second-class Academic Scholarships, Hunan University
   name_zh: 湖南大学一等、二等学业奖学金
   date: ""
-- name: Awards, University Sports Meet (shot put / long rope)
-  name_zh: 校运会奖项（铅球 / 长绳）
-  date: 2023

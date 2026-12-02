@@ -6,10 +6,10 @@ date: 2026-10-03 00:01:00 +0800
 ---
 
 <div class="p-4">
-    <h2><span class="i18n-en">MiMo-V2.6 Inference Acceleration on SGLang</span><span class="i18n-zh">MiMo-V2.6 在 SGLang 上的推理加速</span></h2>
+    <h2><span class="lang-en">MiMo-V2.6 Inference Acceleration on SGLang</span><span class="lang-zh">MiMo-V2.6 在 SGLang 上的推理加速</span></h2>
     <hr />
-    <p class="text-muted"><span class="i18n-en">Sep. 2026 – present</span><span class="i18n-zh">2026.09 – 至今</span></p>
-    <div class="i18n-en">
+    <p class="text-muted"><span class="lang-en">Sep. 2026 – present</span><span class="lang-zh">2026.09 – 至今</span></p>
+    <div class="lang-en">
         <p>
             MegaMoE did not yet support MiMo's MXFP4 weight format or its gate/up layout.
             On H100 the fallback was Marlin W4A16, so expert compute and communication stayed separate.
@@ -27,7 +27,7 @@ date: 2026-10-03 00:01:00 +0800
             and another 11.3% over MegaMoE alone, without a drop in accuracy.
         </p>
     </div>
-    <div class="i18n-zh">
+    <div class="lang-zh">
         <p>
             原有 MegaMoE 尚未适配 MiMo 的 MXFP4 权重格式和 Gate/Up 布局。受限于 H100，只能走 Marlin W4A16，专家计算与通信没有融合。QKV 预处理和 NCCL 通信的启动与同步开销，也限制了小批量解码性能。
         </p>

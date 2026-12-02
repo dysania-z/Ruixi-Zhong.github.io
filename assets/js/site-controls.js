@@ -1,9 +1,22 @@
 (function () {
+    function currentLang() {
+        return document.documentElement.classList.contains("lang-active-zh") ? "zh" : "en";
+    }
+
     function setLang(lang) {
-        document.documentElement.lang = lang === "zh" ? "zh" : "en";
+        var root = document.documentElement;
+        root.classList.remove("lang-active-en", "lang-active-zh");
+        if (lang === "zh") {
+            root.classList.add("lang-active-zh");
+            root.lang = "zh-CN";
+        } else {
+            root.classList.add("lang-active-en");
+            root.lang = "en";
+        }
         try {
-            localStorage.setItem("lang", document.documentElement.lang);
+            localStorage.setItem("site-lang", lang === "zh" ? "zh" : "en");
         } catch (err) {}
+        updateLangToggle();
         window.setTimeout(function () {
             if (window.jQuery) {
                 var grid = window.jQuery(".grid");
@@ -12,6 +25,21 @@
                 }
             }
         }, 50);
+    }
+
+    function updateLangToggle() {
+        var enLabel = document.getElementById("lang-toggle-en");
+        var zhLabel = document.getElementById("lang-toggle-zh");
+        if (!enLabel || !zhLabel) {
+            return;
+        }
+        if (currentLang() === "zh") {
+            zhLabel.classList.add("lang-toggle-active");
+            enLabel.classList.remove("lang-toggle-active");
+        } else {
+            enLabel.classList.add("lang-toggle-active");
+            zhLabel.classList.remove("lang-toggle-active");
+        }
     }
 
     function setTheme(theme) {
@@ -26,12 +54,15 @@
     }
 
     document.addEventListener("DOMContentLoaded", function () {
-        var langButton = document.getElementById("lang-toggle");
+        var enLabel = document.getElementById("lang-toggle-en");
+        var zhLabel = document.getElementById("lang-toggle-zh");
         var themeButton = document.getElementById("theme-toggle");
-        if (langButton) {
-            langButton.addEventListener("click", function () {
-                setLang(document.documentElement.lang === "zh" ? "en" : "zh");
-            });
+        updateLangToggle();
+        if (enLabel) {
+            enLabel.addEventListener("click", function () { setLang("en"); });
+        }
+        if (zhLabel) {
+            zhLabel.addEventListener("click", function () { setLang("zh"); });
         }
         if (themeButton) {
             themeButton.addEventListener("click", function () {

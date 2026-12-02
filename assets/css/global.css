@@ -151,20 +151,56 @@ div.lazy {
     }
 }
 
-.i18n-zh {
+html.lang-active-en body {
+    font-family: "Lato", sans-serif;
+}
+
+html.lang-active-zh body {
+    font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+
+html.lang-active-en .lang-zh {
     display: none !important;
 }
 
-html[lang="zh"] .i18n-en {
+html.lang-active-zh .lang-en {
     display: none !important;
 }
 
-html[lang="zh"] span.i18n-zh {
-    display: inline !important;
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d0dde8;
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 0.8rem;
+    margin-left: 0.75rem;
+    cursor: pointer;
+    vertical-align: middle;
 }
 
-html[lang="zh"] div.i18n-zh {
-    display: block !important;
+.lang-toggle-label {
+    padding: 0.2rem 0.55rem;
+    color: #999;
+    transition: all 0.2s ease;
+    user-select: none;
+    line-height: 1.4;
+}
+
+.lang-toggle-label:hover {
+    color: #4a7298;
+}
+
+.lang-toggle-active {
+    background-color: #4a7298;
+    color: #fff !important;
+    font-weight: 500;
+}
+
+.lang-toggle-divider {
+    width: 1px;
+    background-color: #d0dde8;
+    align-self: stretch;
 }
 
 .nav-tools {
@@ -257,6 +293,27 @@ html[data-theme="dark"] .border-top,
 html[data-theme="dark"] .border-bottom,
 html[data-theme="dark"] hr {
     border-color: #343b46 !important;
+}
+
+html[data-theme="dark"] .lang-toggle {
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="dark"] .lang-toggle-label {
+    color: #9aa0a6;
+}
+
+html[data-theme="dark"] .lang-toggle-label:hover {
+    color: #d2e3fc;
+}
+
+html[data-theme="dark"] .lang-toggle-active {
+    background-color: #8ab4f8;
+    color: #14171c !important;
+}
+
+html[data-theme="dark"] .lang-toggle-divider {
+    background-color: rgba(255, 255, 255, 0.28);
 }
 
 html[data-theme="dark"] .nav-tool-btn {

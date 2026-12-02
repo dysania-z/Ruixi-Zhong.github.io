@@ -2,20 +2,22 @@
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
         <a class="navbar-brand"><strong>{{site.data.profile.navbar_name}}</strong></a>
         <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-map"></i> <span class="i18n-en">Menu</span><span class="i18n-zh">菜单</span>
+            <i class="fas fa-map"></i> <span class="lang-en">Menu</span><span class="lang-zh">菜单</span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarResponsive">
             <ul class="navbar-nav ml-auto">
                 {% for item in site.data.navigation.pages %}
                 <li class="nav-item {% if item.name == page.navbar_title or include.active_page == item.name %}active{% endif %}">
-                    <a class="nav-link" href="{{ item.url | relative_url }}"><span class="i18n-en">{{ item.name }}</span><span class="i18n-zh">{{ item.name_zh | default: item.name }}</span></a>
+                    <a class="nav-link" href="{{ item.url | relative_url }}"><span class="lang-en">{{ item.name }}</span><span class="lang-zh">{{ item.name_zh | default: item.name }}</span></a>
                 </li>
                 {% endfor %}
                 <li class="nav-item d-flex align-items-center nav-tools">
-                    <button id="lang-toggle" class="nav-tool-btn" type="button" aria-label="Switch language">
-                        <span class="i18n-en">中文</span><span class="i18n-zh">EN</span>
-                    </button>
+                    <div class="lang-toggle" role="group" aria-label="Language">
+                        <span id="lang-toggle-en" class="lang-toggle-label" role="button" tabindex="0">EN</span>
+                        <span class="lang-toggle-divider"></span>
+                        <span id="lang-toggle-zh" class="lang-toggle-label" role="button" tabindex="0">中</span>
+                    </div>
                     <button id="theme-toggle" class="nav-tool-btn" type="button" aria-label="Toggle color theme">
                         <i class="fas fa-moon theme-icon-dark" aria-hidden="true"></i>
                         <i class="fas fa-sun theme-icon-light" aria-hidden="true"></i>

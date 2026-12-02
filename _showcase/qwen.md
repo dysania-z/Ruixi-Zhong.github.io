@@ -6,10 +6,10 @@ date: 2026-10-02 00:01:00 +0800
 ---
 
 <div class="p-4">
-    <h2><span class="i18n-en">Hybrid Attention and Speculative Decoding for Qwen3.5</span><span class="i18n-zh">Qwen3.5 的混合注意力与投机解码</span></h2>
+    <h2><span class="lang-en">Hybrid Attention and Speculative Decoding for Qwen3.5</span><span class="lang-zh">Qwen3.5 的混合注意力与投机解码</span></h2>
     <hr />
-    <p class="text-muted"><span class="i18n-en">Oct. 2026 – present</span><span class="i18n-zh">2026.10 – 至今</span></p>
-    <div class="i18n-en">
+    <p class="text-muted"><span class="lang-en">Oct. 2026 – present</span><span class="lang-zh">2026.10 – 至今</span></p>
+    <div class="lang-en">
         <p>
             The original nano-vLLM engine only runs dense full attention.
             Qwen3.5 mixes Gated DeltaNet with full attention, so each request needs its own recurrent state,
@@ -24,7 +24,7 @@ date: 2026-10-02 00:01:00 +0800
             Speculative decoding is 1.6–2.0× greedy decoding.
         </p>
     </div>
-    <div class="i18n-zh">
+    <div class="lang-zh">
         <p>
             原版 nano-vLLM 只支持稠密全注意力。Qwen3.5 把 Gated DeltaNet 和全注意力混在一起，因此每条请求都要维护自己的循环状态；投机解码拒绝草稿时，状态还要回滚到接受位置。
         </p>

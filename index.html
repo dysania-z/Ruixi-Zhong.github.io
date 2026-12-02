@@ -9,19 +9,27 @@ navbar_title: Home
         {% include widgets/profile_card_mini.html %}
     </div>
     <div class="col-lg-9 col-md-8">
+        <div class="row grid">
+            <div class="grid-sizer col-1"></div>
 
-        {% include widgets/profile_card_bio_only.html %}
+            <div class="p-2 grid-item col-12">
+                {% include widgets/profile_card_bio_only.html %}
+            </div>
 
-        {% if site.data.display.homepage.show_experience %}
-            {% include widgets/experience_card.html %}
-        {% endif %}
+            {% if site.data.display.homepage.show_experience %}
+            <div class="p-2 grid-item col-12">
+                {% include widgets/experience_card.html %}
+            </div>
+            {% endif %}
 
-        {% if site.data.display.homepage.show_news %}
-        {% assign count_news = site.news | size %}
-        {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-        {% endif %}
-        {% endif %}
+            {% if site.data.display.homepage.show_news %}
+            {% assign count_news = site.news | size %}
+            {% if count_news > 0 %}
+            <div class="p-2 grid-item col-12">
+                {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+            </div>
+            {% endif %}
+            {% endif %}
 
         {% if site.data.display.homepage.show_selected_publications %}
         {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
@@ -31,5 +39,6 @@ navbar_title: Home
         title='<i class="fas fa-star"></i> Selected Publications'
         %}
         {% endif %}
+        </div>
     </div>
 </div>

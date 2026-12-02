@@ -17,14 +17,29 @@
             localStorage.setItem("site-lang", lang === "zh" ? "zh" : "en");
         } catch (err) {}
         updateLangToggle();
-        window.setTimeout(function () {
-            if (window.jQuery) {
-                var grid = window.jQuery(".grid");
+        relayoutMasonry();
+    }
+
+    function relayoutMasonry() {
+        if (!window.jQuery) {
+            return;
+        }
+        var run = function () {
+            window.jQuery(".grid").each(function () {
+                var grid = window.jQuery(this);
                 if (grid.data("masonry")) {
                     grid.masonry("layout");
                 }
-            }
-        }, 50);
+            });
+        };
+        window.requestAnimationFrame(function () {
+            run();
+            window.setTimeout(run, 60);
+            window.setTimeout(run, 280);
+        });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(run);
+        }
     }
 
     function updateLangToggle() {

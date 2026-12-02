@@ -10,7 +10,7 @@
             <div class="media-body">
                 {% for item in year.items %}
                 <div class="my-1 d-flex">
-                    <div>{{ item.title }}</div>
+                    <div class="lang-fit">{{ item.title }}</div>
                     <div class="ml-auto mt-auto text-muted no-break"><i><span class="lang-en">{{ item.date | date: "%b %-d" }}</span><span class="lang-zh">{{ item.date | date: "%-m" }}月{{ item.date | date: "%-d" }}日</span></i></div>
                 </div>
                 {% endfor %}

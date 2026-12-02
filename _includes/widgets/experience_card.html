@@ -15,7 +15,7 @@
                                         <div><span class="lang-en">{{ item.name }}</span><span class="lang-zh">{{ item.name_zh | default: item.name }}</span></div>
                                         <div class="small">{{ item.dept }}</div>
                                         <div class="small d-flex">
-                                            <div><span class="lang-en">{{ item.position }}</span><span class="lang-zh">{{ item.position_zh | default: item.position }}</span></div>
+                                            <div class="lang-fit"><span class="lang-en">{{ item.position }}</span><span class="lang-zh">{{ item.position_zh | default: item.position }}</span></div>
                                             <div class="mt-auto ml-auto no-break"><em><span class="lang-en">{{ item.date }}</span><span class="lang-zh">{{ item.date_zh | default: item.date }}</span></em></div>
                                         </div>
                                     </div>
@@ -38,7 +38,7 @@
                                         <div><span class="lang-en">{{ item.name }}</span><span class="lang-zh">{{ item.name_zh | default: item.name }}</span></div>
                                         <div class="small">{{ item.dept }}</div>
                                         <div class="small d-flex">
-                                            <div><span class="lang-en">{{ item.position }}</span><span class="lang-zh">{{ item.position_zh | default: item.position }}</span></div>
+                                            <div class="lang-fit"><span class="lang-en">{{ item.position }}</span><span class="lang-zh">{{ item.position_zh | default: item.position }}</span></div>
                                             <div class="mt-auto ml-auto no-break"><em><span class="lang-en">{{ item.date }}</span><span class="lang-zh">{{ item.date_zh | default: item.date }}</span></em></div>
                                         </div>
                                     </div>
@@ -57,7 +57,7 @@
                                 {% for item in site.data.profile.awards %}
                                 <li>
                                     <div class="d-flex">
-                                        <div><span class="lang-en">{{ item.name }}</span><span class="lang-zh">{{ item.name_zh | default: item.name }}</span></div>
+                                        <div class="lang-fit"><span class="lang-en">{{ item.name }}</span><span class="lang-zh">{{ item.name_zh | default: item.name }}</span></div>
                                         <div class="ml-auto mt-auto no-break"><em>{{ item.date }}</em></div>
                                     </div>
                                 </li>

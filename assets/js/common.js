@@ -29,7 +29,8 @@ $(function () {
     var $grid = $('.grid').masonry({
         "percentPosition": true,
         "itemSelector": ".grid-item",
-        "columnWidth": ".grid-sizer"
+        "columnWidth": ".grid-sizer",
+        "transitionDuration": "0.4s"
     });
     // layout Masonry after each image loads
     $grid.imagesLoaded().progress(function () {

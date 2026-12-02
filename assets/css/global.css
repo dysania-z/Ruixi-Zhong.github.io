@@ -1,6 +1,6 @@
 @charset "utf-8";
 body {
-    font-family: "Lato", sans-serif;
+    font-family: "Lato", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     font-weight: 400;
     padding-top: 5.0rem;
 }
@@ -149,4 +149,130 @@ div.lazy {
     .carousel-indicators button {
         transition: none;
     }
+}
+
+.i18n-zh {
+    display: none !important;
+}
+
+html[lang="zh"] .i18n-en {
+    display: none !important;
+}
+
+html[lang="zh"] span.i18n-zh {
+    display: inline !important;
+}
+
+html[lang="zh"] div.i18n-zh {
+    display: block !important;
+}
+
+.nav-tools {
+    margin-left: 0.35rem;
+}
+
+.nav-tool-btn {
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    background: transparent;
+    border-radius: 999px;
+    padding: 0.1rem 0.7rem;
+    margin-left: 0.4rem;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: inherit;
+    cursor: pointer;
+}
+
+.nav-tool-btn:hover,
+.nav-tool-btn:focus {
+    background: rgba(0, 0, 0, 0.06);
+    outline: none;
+}
+
+.theme-icon-light {
+    display: none;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .theme-icon-dark {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-icon-light {
+    display: inline-block;
+}
+
+html[data-theme="dark"] body.bg-light {
+    background-color: #14171c !important;
+    color: #e8eaed;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .footer {
+    background-color: #1e232b !important;
+    color: #e8eaed;
+}
+
+html[data-theme="dark"] .navbar {
+    background-color: rgba(20, 23, 28, 0.82) !important;
+}
+
+html[data-theme="dark"] .navbar-light .navbar-brand,
+html[data-theme="dark"] .navbar-light .navbar-nav .nav-link,
+html[data-theme="dark"] .navbar-light .navbar-toggler {
+    color: #e8eaed;
+}
+
+html[data-theme="dark"] .navbar-light .navbar-nav .nav-link:hover,
+html[data-theme="dark"] .navbar-light .navbar-nav .nav-link:focus,
+html[data-theme="dark"] .navbar-light .navbar-nav .active > .nav-link {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] .h1,
+html[data-theme="dark"] .h2,
+html[data-theme="dark"] .h3,
+html[data-theme="dark"] .h4,
+html[data-theme="dark"] .h5,
+html[data-theme="dark"] .h6 {
+    color: #f3f4f6;
+}
+
+html[data-theme="dark"] .text-muted,
+html[data-theme="dark"] .footer .text-muted {
+    color: #a8adb7 !important;
+}
+
+html[data-theme="dark"] .border-top,
+html[data-theme="dark"] .border-bottom,
+html[data-theme="dark"] hr {
+    border-color: #343b46 !important;
+}
+
+html[data-theme="dark"] .nav-tool-btn {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #e8eaed;
+}
+
+html[data-theme="dark"] .nav-tool-btn:hover,
+html[data-theme="dark"] .nav-tool-btn:focus {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] a {
+    color: #8ab4f8;
+}
+
+html[data-theme="dark"] a:hover {
+    color: #aecbfa;
 }

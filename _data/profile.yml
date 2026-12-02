@@ -4,8 +4,10 @@ navbar_name: "Ruixi Zhong"
 
 positions:
 - name: Sun Yat-sen University
+  name_zh: 中山大学
   logo: /assets/images/badges/SYSU.png
 - name: Computer Science and Technology
+  name_zh: 计算机科学与技术
 
 email: "zhongrx23@mail2.sysu.edu.cn"
 cv_link: /assets/files/Ruixi-Zhong-CV.pdf
@@ -13,42 +15,60 @@ github: dysania-z
 
 short_bio_text_justify: false
 short_bio: >-
-  <p>
+  <div class="i18n-en"><p>
     I am a student in Computer Science and Technology at Sun Yat-sen University.
     I completed my B.E. in Computer Science and Technology at Hunan University
     (GPA 3.75, rank 17/177), after starting in Biomedical Engineering.
-  </p>
-  <p>
+  </p><p>
     I work on efficient inference for large language models: low-bit mixture-of-experts kernels,
     hybrid attention, and speculative decoding. Recent projects include accelerating
     MiMo-V2.6 on SGLang and implementing Qwen3.5 hybrid attention in a lightweight engine.
-  </p>
-  <p>
+  </p><p>
     CET-6 603 · CET-4 623 · PETS-5 · CCF CSP 240
-  </p>
+  </p></div>
+  <div class="i18n-zh"><p>
+    我目前在中山大学学习计算机科学与技术。本科毕业于湖南大学计算机科学与技术专业（GPA 3.75，排名 17/177），入学时就读生物医学工程。
+  </p><p>
+    我的方向是大语言模型的高效推理，包括低比特混合专家内核、混合注意力和投机解码。近期工作包括在 SGLang 上加速 MiMo-V2.6，以及在轻量推理引擎中实现 Qwen3.5 的混合注意力。
+  </p><p>
+    CET-6 603 · CET-4 623 · PETS-5 · CCF CSP 240
+  </p></div>
 
 portrait_url: /assets/images/photos/portrait.jpg
 
 education:
 - name: Sun Yat-sen University
+  name_zh: 中山大学
   logo: /assets/images/badges/SYSU.png
   position: Computer Science and Technology
+  position_zh: 计算机科学与技术
   date: Sep. 2026 – present
+  date_zh: 2026.09 – 至今
 - name: Hunan University
+  name_zh: 湖南大学
   logo: /assets/images/badges/HNU.png
   position: B.E. in Computer Science and Technology
+  position_zh: 计算机科学与技术 本科
   date: Sep. 2023 – Jun. 2026
+  date_zh: 2023.09 – 2026.06
 - name: Hunan University
+  name_zh: 湖南大学
   logo: /assets/images/badges/HNU.png
   position: Biomedical Engineering
+  position_zh: 生物医学工程
   date: Sep. 2022 – Jun. 2023
+  date_zh: 2022.09 – 2023.06
 
 awards:
 - name: First Prize, National College Student IoT Design Competition
+  name_zh: 全国大学生物联网设计竞赛一等奖
   date: 2024
 - name: CSC overseas exchange qualification (30 selected from 116 Project 211 universities)
+  name_zh: 国家留学基金委公派交流资格（全国 30 人 / 116 所 211 院校遴选）
   date: 2024
 - name: First-class and Second-class Academic Scholarships, Hunan University
+  name_zh: 湖南大学一等、二等学业奖学金
   date: ""
 - name: Awards, University Sports Meet (shot put / long rope)
+  name_zh: 校运会奖项（铅球 / 长绳）
   date: 2023

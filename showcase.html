@@ -9,7 +9,7 @@ container_class: container-xl
 
 
 {% for group in cards_by_group %}
-<h1>{{ group.name }}</h1>
+<h1><span class="i18n-en">{{ group.name }}</span><span class="i18n-zh">{% if group.name == "Projects" %}项目{% else %}{{ group.name }}{% endif %}</span></h1>
 <div class="row grid mb-4">
     <div class="grid-sizer col-1"></div>
     {% for item in group.items %}

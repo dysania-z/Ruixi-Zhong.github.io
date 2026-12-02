@@ -16,15 +16,15 @@ github: dysania-z
 short_bio_text_justify: false
 short_bio: >-
   <div class="lang-en"><p>
-    I am a graduate student in Computer Science and Technology at Sun Yat-sen University.
-    I received my B.E. in Computer Science and Technology from Hunan University.
+    I am a master's student in Computer Science and Technology at the arcSYSu lab, Sun Yat-sen University, supervised by Associate Professor Xianwei Zhang.
+    Before that, I received my B.Eng. degree in Computer Science and Technology from Hunan University.
   </p><p>
     My current research is on accelerating large-model inference, with a focus on inference-framework optimization and GPU performance.
     I have hands-on experience across the execution path, from engine scheduling and operator execution to GPU memory access and multi-GPU communication.
     I mainly develop in C++, Python, and CUDA, and I follow the internals of inference frameworks such as SGLang and vLLM.
   </p></div>
   <div class="lang-zh"><p>
-    我目前是中山大学计算机科学与技术专业的研究生，本科毕业于湖南大学计算机科学与技术专业。
+    我目前是中山大学 arcSYSu 实验室计算机科学与技术专业的硕士研究生，导师是张献伟副教授。此前，我于湖南大学计算机科学与技术专业获得工学学士学位。
   </p><p>
     目前我主要研究大模型推理加速，重点关注推理框架优化和 GPU 性能优化。从推理引擎调度、算子执行，到 GPU 访存和多卡通信，整个执行链路我都有相应的实践经验。开发上我主要使用 C++、Python 和 CUDA，也持续关注 SGLang、vLLM 等推理框架的底层实现。
   </p></div>

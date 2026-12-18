@@ -14,7 +14,9 @@
     root.classList.remove("lang-active-en", "lang-active-zh");
     root.classList.add(zh ? "lang-active-zh" : "lang-active-en");
     root.lang = zh ? "zh-CN" : "en";
-    document.title = zh ? "钟睿熙 | Ruixi Zhong" : "Ruixi Zhong | 钟睿熙";
+    document.title = zh
+      ? (root.dataset.titleZh || "钟睿熙 | Ruixi Zhong")
+      : (root.dataset.titleEn || "Ruixi Zhong | 钟睿熙");
     try {
       localStorage.setItem("site-lang", zh ? "zh" : "en");
     } catch (err) {}

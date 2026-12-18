@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stylesheet.css">
   <link rel="stylesheet" href="assets/academic-glass.css">
-  <link rel="stylesheet" href="assets/site.css?v=11">
+  <link rel="stylesheet" href="assets/site.css?v=14">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("wrs-theme") || "light";
@@ -228,10 +228,22 @@
       </div>
       <p class="page-desc"><span class="lang-en">Notes on inference systems and GPU performance.</span><span class="lang-zh">推理系统与 GPU 性能的学习笔记。</span></p>
       <div class="notes-list">
-        <article class="note-card">
-          <h3><span class="lang-en">No notes yet</span><span class="lang-zh">还没有公开的笔记</span></h3>
-          <p><span class="lang-en">Published notes will show up here as cards.</span><span class="lang-zh">笔记发布后，会以卡片列在这里。</span></p>
-        </article>
+        <a class="note-card" href="notes/vllm/">
+          <span class="note-icon" aria-hidden="true">🧠</span>
+          <span class="note-copy">
+            <h3>vLLM</h3>
+            <p><span class="lang-en">PagedAttention, the scheduler, and how vLLM reserves KV cache.</span><span class="lang-zh">PagedAttention、调度器，以及 vLLM 怎么预留 KV cache。</span></p>
+            <span class="note-tags"><span>vLLM</span><span>PagedAttention</span><span>KV Cache</span><span>GPU</span></span>
+          </span>
+        </a>
+        <a class="note-card" href="notes/deepep/">
+          <span class="note-icon" aria-hidden="true">⚡</span>
+          <span class="note-copy">
+            <h3>DeepEP</h3>
+            <p><span class="lang-en">High-throughput and low-latency MoE kernels: NVLink, RDMA, and overlap.</span><span class="lang-zh">高吞吐和低延迟两套 MoE 通信内核：NVLink、RDMA，以及计算通信重叠。</span></p>
+            <span class="note-tags"><span>DeepEP</span><span>MoE</span><span>NVLink</span><span>RDMA</span></span>
+          </span>
+        </a>
       </div>
     </section>
   </main>

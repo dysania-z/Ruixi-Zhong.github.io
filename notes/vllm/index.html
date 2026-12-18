@@ -1,0 +1,198 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="lang-active-zh" data-title-en="vLLM | Ruixi Zhong" data-title-zh="vLLM | 钟睿熙">
+<head>
+  <meta charset="utf-8">
+  <title>vLLM | 钟睿熙</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../../images/icon/mobius.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../stylesheet.css">
+  <link rel="stylesheet" href="../../assets/academic-glass.css">
+  <link rel="stylesheet" href="../../assets/site.css?v=14">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("wrs-theme") || "light";
+      var lang = localStorage.getItem("site-lang") || "zh";
+      var root = document.documentElement;
+      root.classList.remove("lang-active-en", "lang-active-zh");
+      if (lang === "en") {
+        root.classList.add("lang-active-en");
+        root.lang = "en";
+        document.title = root.dataset.titleEn;
+      } else {
+        root.classList.add("lang-active-zh");
+        root.lang = "zh-CN";
+        document.title = root.dataset.titleZh;
+      }
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="../../index.html#about" aria-label="Ruixi Zhong — home"><canvas width="96" height="96" aria-hidden="true">RZ.</canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="../../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+      <a href="../../index.html#research"><span class="lang-en">Research</span><span class="lang-zh">研究</span></a>
+      <a href="../../index.html#experience"><span class="lang-en">Experience</span><span class="lang-zh">经历</span></a>
+      <a href="#blog" aria-current="location"><span class="lang-en">Blog</span><span class="lang-zh">博客</span></a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="blog" class="note-page">
+    <a class="note-back" href="../../index.html#blog"><span class="lang-en">← Blog</span><span class="lang-zh">← 博客</span></a>
+    <h1>vLLM</h1>
+    <p class="note-kicker">2026.12.18</p>
+    <div class="note-tags"><span>vLLM</span><span>PagedAttention</span><span>KV Cache</span><span>GPU</span></div>
+    <article class="note-body">
+      <h2>GPU</h2>
+      <pre>Register（线程私有）
+    ↓
+Shared Memory（同一个 Block 的线程共享）
+    ↓
+L1 Cache
+    ↓
+L2 Cache
+    ↓
+Global Memory (VRAM)
+    ↓
+CPU RAM
+    ↓
+SSD</pre>
+      <p>显存是 VRAM，也就是 GPU 的内存，可以由 GPU 直接访问。</p>
+      <pre>Transformer
+    ↓
+KV Cache 优化论文
+    ↓
+PyTorch
+    ↓
+vLLM 源码：可以看知乎猛猿的 vLLM 源码解读
+    ↓
+GPU 体系结构（Thread、Warp、Block、Grid）
+    ↓
+CUDA
+    ↓
+分布式推理</pre>
+
+      <h2>vLLM</h2>
+      <p>适用于 decoder-only，也就是 prefill 加 decode。</p>
+
+      <h3>PagedAttention</h3>
+      <p>为什么需要它：</p>
+      <ul>
+        <li>随着 prompt 数量变多、序列变长，KV cache 也变大，对 GPU 显存造成压力。</li>
+        <li>输出的序列长度无法预先知道，所以很难提前为 KV cache 量身定制存储空间。如果直接按 <code>(batch_size, max_seq_len)</code> 分配，会导致显存利用不足，也就是内存碎片。</li>
+      </ul>
+      <p>做法是动态分配显存，减少碎片。</p>
+      <p>虚拟内存里，分段管理会尽量为每个进程在物理内存上找到一块连续的存储空间。分页管理则更细：代码分布在书的不同 page 上，想读哪一页就加载哪一页，而不是一下把两本书都加载进来。</p>
+      <p>vLLM 的 PagedAttention：</p>
+      <ul>
+        <li>Parallel sampling（对同一请求给出多种回答）时，相同数据对应的 KV cache 能复用就复用；无法复用时，再开辟新的物理空间。</li>
+        <li>Beam search（每次选 top-k 个最优 token）时，生成的是一个树状结构。</li>
+        <li>请求到达后按 First-Come-First-Serve 处理最早到来的请求。</li>
+        <li>GPU 资源不足时，为了让先来的请求尽快做完，vLLM 会抢占后到来的请求，暂时终止它们。</li>
+        <li>一旦决定抢占，就暂停处理新请求，把被抢占请求的 KV block 全部 swap 到 CPU，交换完成后再继续处理新请求。</li>
+        <li>对一些比较短的序列，重算或许比 swap 更便宜，vLLM 会丢掉它的 KV cache，放回等待队列，之后重新做 prefill。</li>
+        <li>中央调度器负责计算和管理每张卡上 KV cache 从逻辑块到物理块的映射表（block tables）。</li>
+        <li>分布式计算时，Scheduler 把映射表广播到各张卡，每张卡上的 Cache engine 再管理本卡的 KV block。</li>
+      </ul>
+
+      <h3>源码 1：整体架构</h3>
+      <h3>启动方式</h3>
+      <p>离线批处理即使写成同步形式，背后的内核引擎也是按动态 batch 实现的：等一个 batch 的数据齐全后一起发送，一起推理，全部完成后再一起返回。</p>
+      <pre>from vllm import LLM, SamplingParams
+
+prompts = ["Hello, my name is",
+           "The president of the United States is",
+           "The capital of France is",
+           "The future of AI is"]
+
+sampling_params = SamplingParams(temperature=0.8, top_p=0.95)
+# temperature：对 logits 除以 T 再做 softmax。
+# T &lt; 1 时分布更尖，生成更确定；T &gt; 1 时分布更平，生成更多样。
+# top_p：按概率降序累加，直到和 ≥ top_p，只在这个核里重新采样。
+llm = LLM(model="facebook/opt-125m")
+outputs = llm.generate(prompts, sampling_params)
+
+for output in outputs:
+    prompt = output.prompt
+    generated_text = output.outputs[0].text
+    print(f"Prompt:{prompt!r}, Generated text:{generated_text!r}")</pre>
+      <pre>outputs: List[RequestOutput]          # 一个 batch 中所有请求
+  └── output: RequestOutput            # 单个请求
+        ├── output.prompt
+        ├── output.prompt_token_ids
+        ├── output.outputs             # List[CompletionOutput]，parallel sampling
+        │     └── output.outputs[0]
+        │           ├── .text
+        │           ├── .token_ids
+        │           ├── .cumulative_logprob
+        │           └── .finish_reason      # "stop" / "length"
+        └── output.finished</pre>
+      <p>API 服务：</p>
+      <pre>python -m vllm.entrypoints.openai.api_server --model meta-llama/Llama-2-7b-hf
+
+curl http://localhost:8000/v1/completions \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "meta-llama/Llama-2-7b-hf",
+        "prompt": "San Francisco is a",
+        "max_tokens": 7,
+        "temperature": 0
+    }'</pre>
+      <p>服务器同样返回一条包含输出的 JSON。</p>
+
+      <h3>整体架构</h3>
+      <p><code>LLMEngine</code> 下有三个函数：</p>
+      <ul>
+        <li><code>add_request()</code>：把每个请求包装成 vLLM 能处理的 <code>SequenceGroup</code>，加入调度器的 waiting 队列。</li>
+        <li><code>abort_request()</code>：推理过程中如果客户端断开，就终止这个请求。</li>
+        <li><code>step()</code>：执行一次推理。一次 prefill 算一次，每个 decode 也各算一次。调度器决定这次送哪些数据，并分配物理块 id，这些信息作为 metadata 放进送给模型的数据里。它分配的是物理块 id，不是物理块本身。真正按 id 操作物理块的是推理过程中的 CacheEngine。模型再根据这些信息用 PagedAttention 完成推理。</li>
+      </ul>
+      <p>调度器在每个推理阶段决定哪些请求可以参与，并做好逻辑块到物理块的映射。分布式执行者接收这些请求，分发到各个 worker。Worker 里的 CacheEngine 管理 KV cache，Worker 里的 model 加载模型并执行推理，PagedAttention 的实现和调用就在 model 下面。</p>
+      <p>调度器下维护着 <code>BlockSpaceManager</code>，它管理真正分配物理块的 <code>BlockAllocator</code>。Allocator 分成 GPU 和 CPU 两种，分别管理两类设备上的物理块。</p>
+      <p>Distributed Workers：</p>
+      <ul>
+        <li><code>cpu_executor</code>：用 CPU 做推理时考虑，较少用。</li>
+        <li><code>gpu_executor</code>：单卡，<code>world_size = 1</code>。</li>
+        <li><code>ray_gpu_executor</code>：用 Ray 做分布式，适用于多卡。</li>
+      </ul>
+      <p>CacheEngine 按调度器给出的物理块 id，实际管理 GPU 或 CPU 上 KV cache 物理块里的数据。Worker.model 负责加载模型并执行推理。</p>
+
+      <h3>预分配显存</h3>
+      <p>用假数据跑一次，得到预分配的 KV 显存大小，再除以 block 大小得到 block 数量。然后创建 empty tensor 模拟 block，放到 GPU 上，把这块显存专门留给 KV cache。因为这种预分配，vLLM 初始化后的显存占用会比预想的多。</p>
+      <pre>kv_cache_shape: (2, num_blocks, block_size * num_kv_heads * head_size)</pre>
+
+      <h3>源码 2：调度器策略</h3>
+      <p>Parallel sampling 和 beam search 都是一个 prompt 对应多个 outputs。一个 sequence group 里，每组 “prompt → output” 是一个 <code>Sequence</code>。每个 seq 有状态：</p>
+      <ul>
+        <li><code>WAITING</code>：在 waiting 队列里，还没有做过 prefill。</li>
+        <li><code>RUNNING</code>：在 running 队列里，已经开始推理。</li>
+        <li><code>SWAPPED</code>：被抢占后暂停，相关 KV block 被换到 CPU，等 GPU 资源够了再换回来。</li>
+        <li>若干 Finish 相关状态，表示这条 seq 已经结束。</li>
+      </ul>
+      <p>一个 seq group 被抢占时有两种处理：</p>
+      <ul>
+        <li>Swap：组里的 seq 数量大于 1 时，把所有 seq 的 KV block 从 GPU 卸到 CPU。序列比较多，直接丢掉已经算出的 KV block 比较可惜。</li>
+        <li>Recomputation：组里只有 1 条 seq 时，释放相关物理块，放回 waiting 队列。下次选中时从 prefill 重新算。序列少，重算成本不高。</li>
+      </ul>
+      <p><code>get_max_num_running_steps</code> 表示这个 seq group 在剩余生命周期内并行 running 的 seq 数量。</p>
+    </article>
+  </main>
+  <script src="../../assets/academic-glass.js?v=2"></script>
+  <script src="../../assets/site-lang.js"></script>
+</body>
+</html>

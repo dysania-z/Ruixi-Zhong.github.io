@@ -47,29 +47,48 @@ html.lang-active-zh .lang-en {
   color: var(--ink);
 }
 
+/* The portrait is 851×1024. Let the frame follow the photo instead of cropping it square. */
 .portrait-frame > img {
-  object-position: 58% 68%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 851 / 1024;
+  object-fit: contain;
+  object-position: center;
 }
 
-/* Three icons were stretching into a tall glass bar. Keep a short pill. */
+@media (max-width: 700px) {
+  .portrait-frame > img {
+    width: clamp(176px, 49vw, 208px);
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Keep a short pill in the lower-left, clear of the portrait. */
 @media (min-width: 701px) {
   .portrait-frame .portrait-dock {
-    left: 50%;
+    left: 8px;
     right: auto;
     width: max-content;
-    max-width: calc(100% - 20px);
-    transform: translateX(-50%);
-    bottom: 7%;
-    padding: 3px 6px;
+    max-width: calc(100% - 16px);
+    transform: none;
+    bottom: 24%;
+    padding: 2px 3px;
     gap: 0;
   }
 
   body .portrait-frame .portrait-dock a {
-    flex: 0 0 34px;
-    width: 34px;
-    height: 34px;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
     min-height: 0;
     aspect-ratio: auto;
+  }
+
+  .portrait-frame .portrait-dock svg {
+    width: 14px;
+    height: 14px;
   }
 }
 
@@ -96,14 +115,107 @@ html.lang-active-zh .lang-en {
   line-height: 1.65;
 }
 
+#awards {
+  margin-bottom: 8px;
+}
+
 #awards ul {
   overflow: visible;
 }
 
 #awards li {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 14px;
   white-space: normal;
   width: auto;
   align-items: baseline;
+  padding: 8px 0;
+}
+
+#awards time:empty {
+  display: none;
+}
+
+#awards li.award-note {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+#academic-content #blog {
+  margin-top: 52px;
+}
+
+#blog .page-desc {
+  margin: 8px 0 18px;
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.note-card {
+  display: block;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+a.note-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+a.note-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.note-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+a.note-card:hover h3 {
+  color: var(--link);
+}
+
+.note-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.note-tags span {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--highlight);
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 #toast.toast-message {

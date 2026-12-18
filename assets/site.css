@@ -71,24 +71,24 @@ html.lang-active-zh .lang-en {
     left: 8px;
     right: auto;
     width: max-content;
-    max-width: calc(100% - 16px);
+    max-width: 42%;
     transform: none;
-    bottom: 24%;
-    padding: 2px 3px;
+    bottom: 8px;
+    padding: 3px 4px;
     gap: 0;
   }
 
   body .portrait-frame .portrait-dock a {
-    flex: 0 0 24px;
-    width: 24px;
-    height: 24px;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
     min-height: 0;
     aspect-ratio: auto;
   }
 
   .portrait-frame .portrait-dock svg {
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
   }
 }
 

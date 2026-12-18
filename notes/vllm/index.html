@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../stylesheet.css">
   <link rel="stylesheet" href="../../assets/academic-glass.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=15">
+  <link rel="stylesheet" href="../../assets/site.css?v=16">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("wrs-theme") || "light";
@@ -54,9 +54,16 @@
 
   <main id="blog" class="note-page">
     <a class="note-back" href="../../index.html#blog"><span class="lang-en">← Blog</span><span class="lang-zh">← 博客</span></a>
+    <div class="note-layout">
+    <div class="note-lead">
     <h1>vLLM</h1>
     <p class="note-kicker">2026.12.18</p>
     <div class="note-tags"><span>vLLM</span><span>PagedAttention</span><span>KV Cache</span><span>GPU</span></div>
+    </div>
+    <nav class="note-toc" aria-labelledby="note-toc-title">
+      <p class="note-toc-title" id="note-toc-title"><span class="lang-zh">目录</span><span class="lang-en">Contents</span></p>
+      <ol class="note-toc-list"></ol>
+    </nav>
     <article class="note-body">
       <h2>GPU</h2>
       <pre>Register（线程私有）
@@ -111,7 +118,7 @@ CUDA
       </ul>
 
       <h3>源码 1：整体架构</h3>
-      <h3>启动方式</h3>
+      <h4>启动方式</h4>
       <p>离线批处理即使写成同步形式，背后的内核引擎也是按动态 batch 实现的：等一个 batch 的数据齐全后一起发送，一起推理，全部完成后再一起返回。</p>
       <pre>from vllm import LLM, SamplingParams
 
@@ -155,7 +162,7 @@ curl http://localhost:8000/v1/completions \
     }'</pre>
       <p>服务器同样返回一条包含输出的 JSON。</p>
 
-      <h3>整体架构</h3>
+      <h4>整体架构</h4>
       <figure>
         <img src="../../images/notes/vllm/architecture.png" alt="vLLM 整体架构：LLMEngine 下面是集中调度器，旁边是分布式 Worker">
       </figure>
@@ -175,11 +182,12 @@ curl http://localhost:8000/v1/completions \
       </ul>
       <p>CacheEngine 按调度器给出的物理块 id，实际管理 GPU 或 CPU 上 KV cache 物理块里的数据。Worker.model 负责加载模型并执行推理。</p>
 
-      <h3>预分配显存</h3>
+      <h4>预分配显存</h4>
       <p>用假数据跑一次，得到预分配的 KV 显存大小，再除以 block 大小得到 block 数量。然后创建 empty tensor 模拟 block，放到 GPU 上，把这块显存专门留给 KV cache。因为这种预分配，vLLM 初始化后的显存占用会比预想的多。</p>
       <pre>kv_cache_shape: (2, num_blocks, block_size * num_kv_heads * head_size)</pre>
 
       <h3>源码 2：调度器策略</h3>
+      <h4>SequenceGroup</h4>
       <p>Parallel sampling 和 beam search 都是一个 prompt 对应多个 outputs。一个 sequence group 里，每组 “prompt → output” 是一个 <code>Sequence</code>。每个 seq 有状态：</p>
       <ul>
         <li><code>WAITING</code>：在 waiting 队列里，还没有做过 prefill。</li>
@@ -192,10 +200,13 @@ curl http://localhost:8000/v1/completions \
         <li>Swap：组里的 seq 数量大于 1 时，把所有 seq 的 KV block 从 GPU 卸到 CPU。序列比较多，直接丢掉已经算出的 KV block 比较可惜。</li>
         <li>Recomputation：组里只有 1 条 seq 时，释放相关物理块，放回 waiting 队列。下次选中时从 prefill 重新算。序列少，重算成本不高。</li>
       </ul>
+      <h4>成员</h4>
       <p><code>get_max_num_running_steps</code> 表示这个 seq group 在剩余生命周期内并行 running 的 seq 数量。</p>
     </article>
+    </div>
   </main>
   <script src="../../assets/academic-glass.js?v=2"></script>
   <script src="../../assets/site-lang.js"></script>
+  <script src="../../assets/note-toc.js"></script>
 </body>
 </html>

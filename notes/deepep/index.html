@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../stylesheet.css">
   <link rel="stylesheet" href="../../assets/academic-glass.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=15">
+  <link rel="stylesheet" href="../../assets/site.css?v=16">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("wrs-theme") || "light";
@@ -54,9 +54,16 @@
 
   <main id="blog" class="note-page">
     <a class="note-back" href="../../index.html#blog"><span class="lang-en">← Blog</span><span class="lang-zh">← 博客</span></a>
+    <div class="note-layout">
+    <div class="note-lead">
     <h1>DeepEP</h1>
     <p class="note-kicker">2026.12.18</p>
     <div class="note-tags"><span>DeepEP</span><span>MoE</span><span>NVLink</span><span>RDMA</span></div>
+    </div>
+    <nav class="note-toc" aria-labelledby="note-toc-title">
+      <p class="note-toc-title" id="note-toc-title"><span class="lang-zh">目录</span><span class="lang-en">Contents</span></p>
+      <ol class="note-toc-list"></ol>
+    </nav>
     <article class="note-body">
       <h2>高吞吐内核</h2>
       <p>用在模型训练和推理的预填充（prefill）。目标是高带宽、高吞吐量。它可能会牺牲速度，但数据量多的时候，其实也不会牺牲速度。</p>
@@ -134,8 +141,10 @@
         <img src="../../images/notes/deepep/dbo.svg" alt="把一个 batch 拆成 A 和 B，让计算和 dispatch、combine 叠在一起">
       </figure>
     </article>
+    </div>
   </main>
   <script src="../../assets/academic-glass.js?v=2"></script>
   <script src="../../assets/site-lang.js"></script>
+  <script src="../../assets/note-toc.js"></script>
 </body>
 </html>

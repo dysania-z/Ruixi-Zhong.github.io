@@ -79,7 +79,7 @@
       });
     }
 
-    var bioButton = document.getElementById("bio-copy");
+    var bioButton = document.getElementById("astronaut-btn");
     if (bioButton) {
       bioButton.addEventListener("click", function () {
         copyText(bios[currentLang()]);

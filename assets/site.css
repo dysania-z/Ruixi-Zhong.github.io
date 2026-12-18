@@ -51,6 +51,28 @@ html.lang-active-zh .lang-en {
   object-position: 58% 68%;
 }
 
+/* Three icons were stretching into a tall glass bar. Keep a short pill. */
+@media (min-width: 701px) {
+  .portrait-frame .portrait-dock {
+    left: 50%;
+    right: auto;
+    width: max-content;
+    max-width: calc(100% - 20px);
+    transform: translateX(-50%);
+    bottom: 7%;
+    padding: 3px 6px;
+    gap: 0;
+  }
+
+  body .portrait-frame .portrait-dock a {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
+
 #about,
 #research,
 #experience,

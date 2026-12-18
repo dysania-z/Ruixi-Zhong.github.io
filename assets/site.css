@@ -47,6 +47,13 @@ html.lang-active-zh .lang-en {
   color: var(--ink);
 }
 
+/* Drop the portrait and email slightly so they sit with the biography, not the name. */
+@media (min-width: 701px) {
+  .profile aside {
+    margin-top: 24px;
+  }
+}
+
 /* The portrait is 851×1024. Let the frame follow the photo instead of cropping it square. */
 .portrait-frame > img {
   width: 100%;

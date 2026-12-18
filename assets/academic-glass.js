@@ -42,10 +42,14 @@
   let queued = false;
   function update() {
     queued = false;
-    let active = links[0];
-    links.forEach(link => {
+    const header = document.querySelector('.glass-header');
+    const line = (header ? header.getBoundingClientRect().bottom : 72) + 16;
+    const onPage = links.filter(link => document.querySelector(link.hash));
+    const pool = onPage.length ? onPage : [links[0]];
+    let active = pool[0];
+    pool.forEach(link => {
       const target = document.querySelector(link.hash);
-      if (target && target.getBoundingClientRect().top <= Math.min(360, innerHeight * 0.45)) active = link;
+      if (target && target.getBoundingClientRect().top <= line) active = link;
     });
     select(active);
     const max = document.documentElement.scrollHeight - innerHeight;

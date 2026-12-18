@@ -9,6 +9,17 @@ html.lang-active-zh .lang-en {
   display: none !important;
 }
 
+/* Keep both labels in the nav so switching language does not resize the bar. */
+.glass-nav a > span {
+  grid-area: 1 / 1;
+}
+
+html.lang-active-en .glass-nav .lang-zh,
+html.lang-active-zh .glass-nav .lang-en {
+  display: block !important;
+  visibility: hidden;
+}
+
 /* Same stagger as the biography paragraphs in academic-glass.css. */
 body .lang-copy p {
   animation: hero-arrive .65s .09s var(--ease) backwards;
@@ -528,12 +539,14 @@ a.note-card:hover h3 {
   margin: 12px 0 18px;
   padding: 14px 16px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
   border-radius: 12px;
   background: var(--highlight);
   color: var(--ink);
   font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  white-space: pre;
 }
 
 .note-body code {

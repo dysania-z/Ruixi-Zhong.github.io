@@ -24,7 +24,6 @@
       button.setAttribute("aria-pressed", String(button.dataset.lang === (zh ? "zh" : "en")));
     });
     placeLangIndicators();
-    window.dispatchEvent(new Event("resize"));
   }
 
   function placeLangIndicators() {

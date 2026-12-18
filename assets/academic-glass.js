@@ -43,16 +43,22 @@
   function update() {
     queued = false;
     const header = document.querySelector('.glass-header');
-    const line = (header ? header.getBoundingClientRect().bottom : 72) + 16;
+    const headerBottom = header ? header.getBoundingClientRect().bottom : 72;
     const onPage = links.filter(link => document.querySelector(link.hash));
     const pool = onPage.length ? onPage : [links[0]];
     let active = pool[0];
     pool.forEach(link => {
       const target = document.querySelector(link.hash);
-      if (target && target.getBoundingClientRect().top <= line) active = link;
+      if (!target) return;
+      // Hash links stop at scroll-margin-top, which sits below the header.
+      // The spy line has to reach that resting place or a click lands on the previous item.
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const line = Math.max(headerBottom + 16, margin + 8);
+      if (target.getBoundingClientRect().top <= line) active = link;
     });
-    select(active);
     const max = document.documentElement.scrollHeight - innerHeight;
+    if (max > 0 && scrollY >= max - 2) active = pool[pool.length - 1];
+    select(active);
     progress.style.transform = `scaleX(${max > 0 ? Math.min(1,scrollY / max) : 0})`;
   }
   function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }

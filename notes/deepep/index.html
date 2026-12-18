@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../stylesheet.css">
   <link rel="stylesheet" href="../../assets/academic-glass.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=14">
+  <link rel="stylesheet" href="../../assets/site.css?v=15">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("wrs-theme") || "light";
@@ -64,12 +64,21 @@
       <h3>NVLink–RDMA 非对称带宽转发</h3>
       <p>节点内走 NVLink，快。节点间走 RDMA，慢。</p>
       <p>MoE dispatch 阶段：一份 token 先用 RDMA 送到另一个节点上的代理 GPU，再由那张卡通过 NVLink 转发给本节点里需要它的其他 GPU。也就是 RDMA 传 1 份，NVLink 转发多份。</p>
+      <figure>
+        <img src="../../images/notes/deepep/dispatch.svg" alt="Dispatch：RDMA 把 token 送到另一个节点的代理 GPU，再由 NVLink 转发给本节点其他 GPU">
+      </figure>
       <p>Combine 阶段是反方向：节点内先用 NVLink 把结果汇到代理卡，再由 RDMA 送回。</p>
+      <figure>
+        <img src="../../images/notes/deepep/combine.svg" alt="Combine：节点内先归约，再由 RDMA 把部分结果送回">
+      </figure>
 
       <h3>流水线调度</h3>
       <p>分层转发解决了通信量，还剩下一个问题：RDMA 和 NVLink 怎么协同。</p>
       <p>假设 RDMA 持续以 50 GB/s 接收 token，每个 token 到达后平均需要转发三份。那么 NVLink 所需带宽是 50 × 3 = 150 GB/s。NVLink 最大带宽是 160 GB/s，所以它跟得上 RDMA 的到达速度，不会持续积压。</p>
       <p>中间用 ring buffer 把两边接起来：RDMA 写入，NVLink 读出再转发。</p>
+      <figure>
+        <img src="../../images/notes/deepep/ring.svg" alt="RDMA ring buffer 和 NVLink ring buffer 串成转发流水线">
+      </figure>
 
       <h3>通信 SM 数量</h3>
       <p>通信 SM 要负责：</p>
@@ -85,22 +94,45 @@
       <h3>Group-Restricted Gating</h3>
       <p>组受限门控：最多只选中 n 组专家。</p>
       <p>这个约束要在训练时就考虑。对一个已经训好的 MoE 模型直接改 Router，不一定还能保持原来的模型质量。</p>
+      <figure>
+        <img src="../../images/notes/deepep/gating-nodes.svg" alt="组受限 Top-8 最多只落到 4 个节点，选中的专家数量仍是 8">
+      </figure>
+      <figure>
+        <img src="../../images/notes/deepep/gating-flow.svg" alt="先给 256 个专家打分，再在 Top-4 组里选出 Top-8 专家">
+      </figure>
 
       <h2>低延迟内核</h2>
       <p>Decode 阶段要尽量缩短每一次 MoE dispatch 和 combine 的延迟，并把通信时间藏起来。</p>
 
       <h3>纯 RDMA</h3>
       <p>低延迟路径不再走「节点间 RDMA、节点内再 NVLink 转发」这一套，而是直接用 RDMA 把 token 送到目标 GPU。</p>
+      <div class="note-pair">
+        <figure>
+          <img src="../../images/notes/deepep/nic.svg" alt="普通网卡路径要经过 CPU 内存">
+        </figure>
+        <figure>
+          <img src="../../images/notes/deepep/rdma.svg" alt="RDMA 网卡经 PCIe 直接访问 GPU 显存">
+        </figure>
+      </div>
 
       <h3>CUDA Graph 兼容的 MoE</h3>
       <p>MoE 的 Router 是动态的，每次选中的专家不一样。要让通信 kernel 能放进 CUDA Graph，就不能让图在捕获之后还跟着路由结果改形状。</p>
+      <figure>
+        <img src="../../images/notes/deepep/cuda-graph.svg" alt="固定容量的 recv_x 配上动态的 recv_count，再做 masked grouped GEMM">
+      </figure>
 
       <h3>Hook：零 SM 通信重叠</h3>
       <p>经典 DeepEP 里，<code>return_recv_hook=True</code> 时，发送 kernel 提交请求后就退出，接收阶段由后面的 hook 再启动。发送不占着 SM 等结果，计算可以插在中间。</p>
+      <figure>
+        <img src="../../images/notes/deepep/hook.svg" alt="发送 kernel 退出后，NIC 自己做 RDMA，SM 让给其他 batch，接收由 hook 再启动">
+      </figure>
 
       <h3>双批次重叠 / ping-pong buffer</h3>
       <p>重叠用的另一个 batch 是什么：可以把一个 batch 拆成 micro-batch A 和 B，让 A 的通信和 B 的计算叠在一起。</p>
       <p>两次紧挨着的 dispatch 不能写同一块 buffer，所以用 ping-pong buffer 轮流写。</p>
+      <figure>
+        <img src="../../images/notes/deepep/dbo.svg" alt="把一个 batch 拆成 A 和 B，让计算和 dispatch、combine 叠在一起">
+      </figure>
     </article>
   </main>
   <script src="../../assets/academic-glass.js?v=2"></script>

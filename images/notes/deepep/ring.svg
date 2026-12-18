@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" font-family="PingFang SC, Noto Sans SC, Hiragino Sans GB, sans-serif">
+  <rect width="760" height="620" fill="#fff"/>
+  <g text-anchor="middle">
+    <rect x="40" y="16" width="680" height="78" rx="14" fill="#fff" stroke="#e6e8eb"/>
+    <text x="380" y="48" font-size="20" font-weight="700" fill="#222">RDMA Sender</text>
+    <text x="380" y="74" font-size="15" fill="#667">准备 token 数据，提交 RDMA 发送请求</text>
+    <text x="380" y="126" font-size="20" fill="#98a">↓</text>
+    <rect x="40" y="142" width="680" height="96" rx="14" fill="#f8ead8"/>
+    <text x="380" y="176" font-size="20" font-weight="700" fill="#8a5a28">远端 RDMA Ring Buffer</text>
+    <g font-size="14" font-weight="650">
+      <rect x="250" y="190" width="40" height="28" rx="8" fill="#c4843a"/>
+      <text x="270" y="209" fill="#fff" text-anchor="middle">C0</text>
+      <rect x="298" y="190" width="40" height="28" rx="8" fill="#c4843a"/>
+      <text x="318" y="209" fill="#fff" text-anchor="middle">C1</text>
+      <rect x="346" y="190" width="40" height="28" rx="8" fill="#c4843a"/>
+      <text x="366" y="209" fill="#fff" text-anchor="middle">C2</text>
+      <rect x="394" y="190" width="40" height="28" rx="8" fill="#f6f1ea" stroke="#eadccb"/>
+      <text x="414" y="209" fill="#b8a08a" text-anchor="middle">空</text>
+      <rect x="442" y="190" width="40" height="28" rx="8" fill="#f6f1ea" stroke="#eadccb"/>
+      <text x="462" y="209" fill="#b8a08a" text-anchor="middle">空</text>
+      <rect x="490" y="190" width="40" height="28" rx="8" fill="#f6f1ea" stroke="#eadccb"/>
+      <text x="510" y="209" fill="#b8a08a" text-anchor="middle">空</text>
+    </g>
+    <text x="380" y="270" font-size="20" fill="#98a">↓</text>
+    <rect x="40" y="286" width="680" height="78" rx="14" fill="#fff" stroke="#e6e8eb"/>
+    <text x="380" y="318" font-size="20" font-weight="700" fill="#222">RDMA &amp; NVLink Forwarder</text>
+    <text x="380" y="344" font-size="15" fill="#667">检查已到达的数据，按照目标 GPU 进行转发</text>
+    <text x="380" y="396" font-size="20" fill="#98a">↓</text>
+    <rect x="40" y="412" width="680" height="96" rx="14" fill="#e7f3ea"/>
+    <text x="380" y="446" font-size="20" font-weight="700" fill="#3f6b52">NVLink Ring Buffer</text>
+    <g font-size="14" font-weight="650">
+      <rect x="274" y="460" width="40" height="28" rx="8" fill="#6d947c"/>
+      <text x="294" y="479" fill="#fff" text-anchor="middle">C0</text>
+      <rect x="322" y="460" width="40" height="28" rx="8" fill="#6d947c"/>
+      <text x="342" y="479" fill="#fff" text-anchor="middle">C1</text>
+      <rect x="370" y="460" width="40" height="28" rx="8" fill="#f3f8f4" stroke="#d5e6da"/>
+      <text x="390" y="479" fill="#8aab96" text-anchor="middle">空</text>
+      <rect x="418" y="460" width="40" height="28" rx="8" fill="#f3f8f4" stroke="#d5e6da"/>
+      <text x="438" y="479" fill="#8aab96" text-anchor="middle">空</text>
+      <rect x="466" y="460" width="40" height="28" rx="8" fill="#f3f8f4" stroke="#d5e6da"/>
+      <text x="486" y="479" fill="#8aab96" text-anchor="middle">空</text>
+    </g>
+    <text x="380" y="540" font-size="20" fill="#98a">↓</text>
+    <rect x="40" y="554" width="680" height="52" rx="14" fill="#fff" stroke="#e6e8eb"/>
+    <text x="380" y="586" font-size="20" font-weight="700" fill="#222">NVLink Receiver · 写入专家计算所需的 recv_x</text>
+  </g>
+</svg>

@@ -9,6 +9,33 @@ html.lang-active-zh .lang-en {
   display: none !important;
 }
 
+/* Replay the About arrival when a section's language text becomes visible. */
+#academic-content :is(.lang-en, .lang-zh),
+.mountain-content :is(.lang-en, .lang-zh),
+.note-page :is(.lang-en, .lang-zh) {
+  animation: hero-arrive 0.65s 0.09s var(--ease) backwards;
+}
+
+#academic-content span:is(.lang-en, .lang-zh),
+.mountain-content span:is(.lang-en, .lang-zh),
+.note-page span:is(.lang-en, .lang-zh) {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.glass-nav :is(.lang-en, .lang-zh),
+.biography :is(.lang-en, .lang-zh) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #academic-content :is(.lang-en, .lang-zh),
+  .mountain-content :is(.lang-en, .lang-zh),
+  .note-page :is(.lang-en, .lang-zh) {
+    animation: none;
+  }
+}
+
 .header-tools {
   display: flex;
   align-items: center;

@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../stylesheet.css">
   <link rel="stylesheet" href="../../assets/academic-glass.css">
-  <link rel="stylesheet" href="../../assets/site.css?v=14">
+  <link rel="stylesheet" href="../../assets/site.css?v=15">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("wrs-theme") || "light";
@@ -156,6 +156,9 @@ curl http://localhost:8000/v1/completions \
       <p>服务器同样返回一条包含输出的 JSON。</p>
 
       <h3>整体架构</h3>
+      <figure>
+        <img src="../../images/notes/vllm/architecture.png" alt="vLLM 整体架构：LLMEngine 下面是集中调度器，旁边是分布式 Worker">
+      </figure>
       <p><code>LLMEngine</code> 下有三个函数：</p>
       <ul>
         <li><code>add_request()</code>：把每个请求包装成 vLLM 能处理的 <code>SequenceGroup</code>，加入调度器的 waiting 队列。</li>

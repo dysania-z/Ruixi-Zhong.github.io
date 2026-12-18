@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 460" font-family="PingFang SC, Noto Sans SC, Hiragino Sans GB, sans-serif">
+  <rect width="520" height="460" fill="#fff"/>
+  <g text-anchor="middle">
+    <rect x="28" y="16" width="220" height="400" rx="18" fill="#f7f8f9"/>
+    <text x="138" y="48" font-size="18" font-weight="700" fill="#222">Node 0</text>
+    <rect x="48" y="72" width="180" height="56" rx="12" fill="#d9e8fb" stroke="#7aa2d4"/>
+    <text x="138" y="106" font-size="16" font-weight="650" fill="#2f5f93">GPU 显存</text>
+    <rect x="48" y="156" width="150" height="48" rx="10" fill="none" stroke="#c5cad1" stroke-dasharray="4 4"/>
+    <text x="123" y="186" font-size="14" fill="#98a">CPU 内存</text>
+    <text x="214" y="210" font-size="13" fill="#3f6b52">PCIe</text>
+    <rect x="48" y="248" width="180" height="56" rx="12" fill="#f8ead8" stroke="#d7b48a"/>
+    <text x="138" y="282" font-size="16" font-weight="650" fill="#8a5a28">RDMA NIC</text>
+    <path d="M138 128 v108" stroke="#6d947c" stroke-width="3"/>
+    <rect x="272" y="16" width="220" height="400" rx="18" fill="#f7f8f9"/>
+    <text x="382" y="48" font-size="18" font-weight="700" fill="#222">Node 1</text>
+    <rect x="292" y="72" width="180" height="56" rx="12" fill="#d9e8fb" stroke="#7aa2d4"/>
+    <text x="382" y="106" font-size="16" font-weight="650" fill="#2f5f93">GPU 显存</text>
+    <rect x="292" y="156" width="150" height="48" rx="10" fill="none" stroke="#c5cad1" stroke-dasharray="4 4"/>
+    <text x="367" y="186" font-size="14" fill="#98a">CPU 内存</text>
+    <text x="458" y="210" font-size="13" fill="#3f6b52">PCIe</text>
+    <rect x="292" y="248" width="180" height="56" rx="12" fill="#f8ead8" stroke="#d7b48a"/>
+    <text x="382" y="282" font-size="16" font-weight="650" fill="#8a5a28">RDMA NIC</text>
+    <path d="M382 248 v-108" stroke="#6d947c" stroke-width="3"/>
+    <path d="M138 332 v28 h106 v18 h132 v-62" fill="none" stroke="#c4843a" stroke-width="3"/>
+    <rect x="160" y="392" width="200" height="36" rx="10" fill="#f8ead8"/>
+    <text x="260" y="416" font-size="15" fill="#8a5a28">InfiniBand</text>
+  </g>
+</svg>

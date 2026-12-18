@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="PingFang SC, Noto Sans SC, Hiragino Sans GB, sans-serif">
+  <rect width="760" height="280" rx="16" fill="#1c1e24"/>
+  <text x="28" y="36" font-size="14" fill="#c5cad3">Hook-Based Overlap</text>
+  <text x="28" y="92" font-size="14" fill="#c5cad3">SM</text>
+  <rect x="78" y="68" width="52" height="40" rx="8" fill="#e0b06a"/>
+  <text x="104" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2a12">S</text>
+  <rect x="136" y="68" width="470" height="40" rx="8" fill="#8fbf9d"/>
+  <text x="371" y="94" text-anchor="middle" font-size="15" font-weight="650" fill="#173224">其他 Batch 的计算</text>
+  <rect x="612" y="68" width="88" height="40" rx="8" fill="#e0b06a"/>
+  <text x="656" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2a12">Hook</text>
+  <text x="28" y="162" font-size="14" fill="#c5cad3">NIC</text>
+  <rect x="136" y="138" width="520" height="40" rx="8" fill="#c4843a"/>
+  <text x="396" y="164" text-anchor="middle" font-size="15" font-weight="650" fill="#fff">NIC 独立执行 RDMA</text>
+  <text x="104" y="214" text-anchor="middle" font-size="13" fill="#9aa3b2">0</text>
+  <text x="156" y="214" text-anchor="middle" font-size="13" fill="#9aa3b2">2</text>
+  <text x="656" y="214" text-anchor="middle" font-size="13" fill="#9aa3b2">22  25 μs</text>
+  <text x="380" y="252" text-anchor="middle" font-size="15" fill="#8fbf9d">网络传输期间不需要通信 Kernel 持续驻留</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="PingFang SC, Noto Sans SC, Hiragino Sans GB, sans-serif">
+  <rect width="760" height="520" fill="#fff"/>
+  <g text-anchor="middle">
+    <rect x="40" y="16" width="680" height="72" rx="14" fill="#f4f5f6"/>
+    <text x="380" y="46" font-size="20" font-weight="700" fill="#222">256 Experts</text>
+    <text x="380" y="70" font-size="15" fill="#667">计算全部专家的路由得分</text>
+    <text x="380" y="112" font-size="20" fill="#98a">↓</text>
+    <rect x="40" y="124" width="680" height="72" rx="14" fill="#fff" stroke="#e6e8eb"/>
+    <text x="380" y="154" font-size="20" font-weight="700" fill="#222">8 Groups</text>
+    <text x="380" y="178" font-size="15" fill="#667">计算每个组的得分</text>
+    <text x="380" y="220" font-size="20" fill="#98a">↓</text>
+    <rect x="40" y="232" width="680" height="72" rx="14" fill="#e7f3ea"/>
+    <text x="380" y="274" font-size="20" font-weight="700" fill="#3f6b52">Top-4 Groups · 128 候选专家</text>
+    <text x="380" y="328" font-size="20" fill="#98a">↓</text>
+    <rect x="40" y="340" width="680" height="72" rx="14" fill="#fff" stroke="#e6e8eb"/>
+    <text x="380" y="370" font-size="20" font-weight="700" fill="#222">Top-8 Experts</text>
+    <text x="380" y="394" font-size="15" fill="#667">执行最终专家选择</text>
+    <text x="380" y="436" font-size="20" fill="#98a">↓</text>
+    <rect x="40" y="448" width="680" height="56" rx="14" fill="#fff" stroke="#e6e8eb"/>
+    <text x="380" y="482" font-size="20" font-weight="700" fill="#222">DeepEP Dispatch · 最多涉及 4 个节点</text>
+  </g>
+</svg>

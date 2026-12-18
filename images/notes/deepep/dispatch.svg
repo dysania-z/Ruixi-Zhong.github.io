@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" font-family="PingFang SC, Noto Sans SC, Hiragino Sans GB, sans-serif">
+  <rect width="880" height="420" fill="#fff"/>
+  <rect x="36" y="28" width="250" height="320" rx="18" fill="#f6f7f8" stroke="#eceff2"/>
+  <text x="161" y="68" text-anchor="middle" font-size="22" font-weight="650" fill="#2c3340">Node 0</text>
+  <rect x="68" y="128" width="186" height="78" rx="12" fill="#d9e8fb"/>
+  <text x="161" y="158" text-anchor="middle" font-size="20" font-weight="650" fill="#2f5f93">GPU 0</text>
+  <text x="161" y="184" text-anchor="middle" font-size="16" fill="#3d5368">Token X</text>
+  <rect x="360" y="28" width="484" height="320" rx="18" fill="#f6f7f8" stroke="#eceff2"/>
+  <text x="602" y="68" text-anchor="middle" font-size="22" font-weight="650" fill="#2c3340">Node 1</text>
+  <rect x="392" y="128" width="168" height="78" rx="12" fill="#f6e4c4"/>
+  <text x="476" y="158" text-anchor="middle" font-size="20" font-weight="650" fill="#8a6230">GPU 8</text>
+  <text x="476" y="184" text-anchor="middle" font-size="16" fill="#8a6230">代理转发</text>
+  <line x1="254" y1="167" x2="392" y2="167" stroke="#c4843a" stroke-width="4"/>
+  <text x="323" y="152" text-anchor="middle" font-size="16" fill="#c4843a">RDMA</text>
+  <g fill="#e7f3ea" stroke="#d5e6da">
+    <rect x="650" y="96" width="150" height="52" rx="12"/>
+    <rect x="650" y="164" width="150" height="52" rx="12"/>
+    <rect x="650" y="232" width="150" height="52" rx="12"/>
+  </g>
+  <g font-size="18" font-weight="650" fill="#3f6b52" text-anchor="middle">
+    <text x="725" y="128">GPU 9</text>
+    <text x="725" y="196">GPU 10</text>
+    <text x="725" y="264">GPU 11</text>
+  </g>
+  <g fill="none" stroke="#6d947c" stroke-width="2.5">
+    <path d="M560 150h52l38-28"/>
+    <path d="M560 167h90"/>
+    <path d="M560 184h52l38 28"/>
+  </g>
+  <text x="700" y="312" text-anchor="middle" font-size="15" fill="#6d947c">NVLink 转发</text>
+  <text x="440" y="392" text-anchor="middle" font-size="22" font-weight="650" fill="#222">RDMA 传输 1 份 X，NVLink 转发 3 份</text>
+</svg>

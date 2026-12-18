@@ -23,7 +23,18 @@
     document.querySelectorAll(".lang-toggle [data-lang]").forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.lang === (zh ? "zh" : "en")));
     });
+    placeLangIndicators();
     window.dispatchEvent(new Event("resize"));
+  }
+
+  function placeLangIndicators() {
+    document.querySelectorAll(".lang-toggle").forEach(function (group) {
+      var indicator = group.querySelector(".glass-nav-indicator");
+      var active = group.querySelector('[aria-pressed="true"]');
+      if (!indicator || !active) return;
+      indicator.style.width = active.offsetWidth + "px";
+      indicator.style.transform = "translateX(" + active.offsetLeft + "px)";
+    });
   }
 
   function showToast(message) {
@@ -67,6 +78,16 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     setLang(currentLang());
+    placeLangIndicators();
+    window.addEventListener("resize", placeLangIndicators);
+    document.querySelectorAll(".lang-toggle").forEach(function (surface) {
+      surface.addEventListener("pointermove", function (event) {
+        if (event.pointerType !== "mouse") return;
+        var rect = surface.getBoundingClientRect();
+        surface.style.setProperty("--shine-x", (event.clientX - rect.left) + "px");
+        surface.style.setProperty("--shine-y", (event.clientY - rect.top) + "px");
+      });
+    });
     document.querySelectorAll(".lang-toggle [data-lang]").forEach(function (button) {
       button.addEventListener("click", function () {
         setLang(button.dataset.lang);
@@ -77,7 +98,7 @@
     if (email) {
       email.addEventListener("click", function (event) {
         event.preventDefault();
-        copyText("kroot100@gmail.com");
+        copyText("ruixizhong04@gmail.com");
       });
     }
 

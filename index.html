@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stylesheet.css">
   <link rel="stylesheet" href="assets/academic-glass.css">
-  <link rel="stylesheet" href="assets/site.css?v=17">
+  <link rel="stylesheet" href="assets/site.css?v=18">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("wrs-theme") || "light";
@@ -47,6 +47,7 @@
     </nav>
     <div class="header-tools">
       <div class="lang-toggle" role="group" aria-label="Language">
+        <span class="glass-nav-indicator" aria-hidden="true"></span>
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中</button>
       </div>
@@ -62,7 +63,7 @@
       <div class="portrait-frame">
         <img src="images/my/portrait.jpg" alt="Ruixi Zhong">
         <nav class="portrait-dock" aria-label="Contact and profiles">
-          <a id="email-copy" class="email-link" href="mailto:kroot100@gmail.com" data-hint="Email" aria-label="Copy email" title="Click to copy email">
+          <a id="email-copy" class="email-link" href="mailto:ruixizhong04@gmail.com" data-hint="Email" aria-label="Copy email" title="Click to copy email">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="5" width="18" height="14" rx="2"></rect>
               <path d="m3 7 9 6 9-6"></path>
@@ -84,7 +85,7 @@
         </nav>
       </div>
       <div class="profile-meta">
-        <a href="mailto:kroot100@gmail.com">kroot100@gmail.com</a>
+        <a href="mailto:ruixizhong04@gmail.com">ruixizhong04@gmail.com</a>
       </div>
     </aside>
     <div class="biography">
@@ -153,14 +154,18 @@
           I work on accelerating large-model inference, mainly through inference-framework optimization and GPU performance.
           The path I care about runs from engine scheduling and operator execution to GPU memory access and multi-GPU communication.
         </p>
-        <p class="empty-note">Publications coming soon.</p>
       </div>
       <div class="lang-zh lang-copy">
         <p class="research-focus">
           我的研究集中在大模型推理加速，主要从推理框架优化和 GPU 性能入手。关注的执行链路包括引擎调度、算子执行、GPU 访存和多卡通信。
         </p>
-        <p class="empty-note">论文敬请期待。</p>
       </div>
+      <ul class="publication-list">
+        <li>
+          <div class="lang-en lang-copy"><p class="empty-note">Publications coming soon.</p></div>
+          <div class="lang-zh lang-copy"><p class="empty-note">论文敬请期待。</p></div>
+        </li>
+      </ul>
     </section>
 
     <section id="experience" class="page-section experience-section" aria-labelledby="experience-title">
@@ -268,7 +273,7 @@
         <div class="lang-en lang-copy"><p class="mountain-sub">Questions and conversations are welcome.</p></div>
         <div class="lang-zh lang-copy"><p class="mountain-sub">欢迎来信交流。</p></div>
         <div class="mountain-actions">
-          <a href="mailto:kroot100@gmail.com" class="mountain-cta">
+          <a href="mailto:ruixizhong04@gmail.com" class="mountain-cta">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             <span><span class="lang-en">Get in Touch</span><span class="lang-zh">联系我</span></span>
           </a>
@@ -398,6 +403,6 @@
     })();
   </script>
   <script src="assets/academic-glass.js?v=2"></script>
-  <script src="assets/site-lang.js"></script>
+  <script src="assets/site-lang.js?v=3"></script>
 </body>
 </html>

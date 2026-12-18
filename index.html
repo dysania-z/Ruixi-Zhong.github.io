@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stylesheet.css">
   <link rel="stylesheet" href="assets/academic-glass.css">
-  <link rel="stylesheet" href="assets/site.css?v=15">
+  <link rel="stylesheet" href="assets/site.css?v=17">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("wrs-theme") || "light";
@@ -138,10 +138,8 @@
       <ul class="updates">
         <li class="news-entry">
           <time class="news-date-badge" datetime="2026-12"><span class="lang-en">Dec. 2026</span><span class="lang-zh">2026.12</span></time>
-          <span>
-            <span class="lang-en">Joined <span class="news-highlight"><span class="news-label"><img src="images/experience/xiaomi.png" alt="" width="16" height="16"> Xiaomi</span></span> as an intern on large language model training and inference optimization.</span>
-            <span class="lang-zh">作为大模型训练与推理优化实习生加入<span class="news-highlight"><span class="news-label"><img src="images/experience/xiaomi.png" alt="" width="16" height="16"> 小米</span></span>。</span>
-          </span>
+          <div class="lang-en lang-copy"><p>Joined <span class="news-highlight"><span class="news-label"><img src="images/experience/xiaomi.png" alt="" width="16" height="16"> Xiaomi</span></span> as an intern on large language model training and inference optimization.</p></div>
+          <div class="lang-zh lang-copy"><p>作为大模型训练与推理优化实习生加入<span class="news-highlight"><span class="news-label"><img src="images/experience/xiaomi.png" alt="" width="16" height="16"> 小米</span></span>。</p></div>
         </li>
       </ul>
     </section>
@@ -150,14 +148,19 @@
       <div class="section-line">
         <h2><span class="lang-en">Research</span><span class="lang-zh">研究</span></h2>
       </div>
-      <p class="research-focus lang-en">
-        I work on accelerating large-model inference, mainly through inference-framework optimization and GPU performance.
-        The path I care about runs from engine scheduling and operator execution to GPU memory access and multi-GPU communication.
-      </p>
-      <p class="research-focus lang-zh">
-        我的研究集中在大模型推理加速，主要从推理框架优化和 GPU 性能入手。关注的执行链路包括引擎调度、算子执行、GPU 访存和多卡通信。
-      </p>
-      <p class="empty-note"><span class="lang-en">Publications coming soon.</span><span class="lang-zh">论文敬请期待。</span></p>
+      <div class="lang-en lang-copy">
+        <p class="research-focus">
+          I work on accelerating large-model inference, mainly through inference-framework optimization and GPU performance.
+          The path I care about runs from engine scheduling and operator execution to GPU memory access and multi-GPU communication.
+        </p>
+        <p class="empty-note">Publications coming soon.</p>
+      </div>
+      <div class="lang-zh lang-copy">
+        <p class="research-focus">
+          我的研究集中在大模型推理加速，主要从推理框架优化和 GPU 性能入手。关注的执行链路包括引擎调度、算子执行、GPU 访存和多卡通信。
+        </p>
+        <p class="empty-note">论文敬请期待。</p>
+      </div>
     </section>
 
     <section id="experience" class="page-section experience-section" aria-labelledby="experience-title">
@@ -170,10 +173,10 @@
               <h3><span class="lang-en">Xiaomi</span><span class="lang-zh">小米</span></h3>
               <span class="experience-date"><time datetime="2026-12">2026.12</time> – <span class="experience-current"><span class="lang-en">Present</span><span class="lang-zh">至今</span></span></span>
             </div>
-            <p class="experience-role">
-              <span class="lang-en">Intern, large language model training and inference optimization</span>
-              <span class="lang-zh">大模型训练与推理优化实习生</span>
-            </p>
+            <div class="experience-role">
+              <div class="lang-en lang-copy"><p>Intern, large language model training and inference optimization</p></div>
+              <div class="lang-zh lang-copy"><p>大模型训练与推理优化实习生</p></div>
+            </div>
           </div>
         </li>
         <li class="experience-item">
@@ -183,10 +186,10 @@
               <h3><a href="https://www.sysu.edu.cn/" target="_blank" rel="noopener"><span class="lang-en">Sun Yat-sen University</span><span class="lang-zh">中山大学</span></a></h3>
               <span class="experience-date"><time datetime="2026-09">2026.09</time> – <span class="experience-current"><span class="lang-en">Present</span><span class="lang-zh">至今</span></span></span>
             </div>
-            <p class="experience-role">
-              <span class="lang-en">Graduate Student, Computer Science and Technology</span>
-              <span class="lang-zh">计算机科学与技术 研究生</span>
-            </p>
+            <div class="experience-role">
+              <div class="lang-en lang-copy"><p>Graduate Student, Computer Science and Technology</p></div>
+              <div class="lang-zh lang-copy"><p>计算机科学与技术 研究生</p></div>
+            </div>
           </div>
         </li>
         <li class="experience-item">
@@ -196,10 +199,10 @@
               <h3><a href="https://www.hnu.edu.cn/" target="_blank" rel="noopener"><span class="lang-en">Hunan University</span><span class="lang-zh">湖南大学</span></a></h3>
               <span class="experience-date"><time datetime="2022-09">2022.09</time> – <time datetime="2026-06">2026.06</time></span>
             </div>
-            <p class="experience-role">
-              <span class="lang-en">B.E. in Computer Science and Technology</span>
-              <span class="lang-zh">计算机科学与技术 本科</span>
-            </p>
+            <div class="experience-role">
+              <div class="lang-en lang-copy"><p>B.E. in Computer Science and Technology</p></div>
+              <div class="lang-zh lang-copy"><p>计算机科学与技术 本科</p></div>
+            </div>
           </div>
         </li>
       </ol>
@@ -210,14 +213,17 @@
       <ul aria-labelledby="awards-title">
         <li>
           <time datetime="2024">2024</time>
-          <span><span class="lang-en">First Prize, National College Student IoT Design Competition</span><span class="lang-zh">全国大学生物联网设计竞赛一等奖</span></span>
+          <div class="lang-en lang-copy"><p>First Prize, National College Student IoT Design Competition</p></div>
+          <div class="lang-zh lang-copy"><p>全国大学生物联网设计竞赛一等奖</p></div>
         </li>
         <li>
           <time datetime="2024">2024</time>
-          <span><span class="lang-en">CSC overseas exchange qualification (30 selected from 116 Project 211 universities)</span><span class="lang-zh">国家留学基金委公派交流资格（全国 30 人 / 116 所 211 院校遴选）</span></span>
+          <div class="lang-en lang-copy"><p>CSC overseas exchange qualification (30 selected from 116 Project 211 universities)</p></div>
+          <div class="lang-zh lang-copy"><p>国家留学基金委公派交流资格（全国 30 人 / 116 所 211 院校遴选）</p></div>
         </li>
         <li class="award-note">
-          <span><span class="lang-en">First- and second-class academic scholarships at Sun Yat-sen University and Hunan University.</span><span class="lang-zh">中山大学、湖南大学一二等学业奖学金若干。</span></span>
+          <div class="lang-en lang-copy"><p>First- and second-class academic scholarships at Sun Yat-sen University and Hunan University.</p></div>
+          <div class="lang-zh lang-copy"><p>中山大学、湖南大学一二等学业奖学金若干。</p></div>
         </li>
       </ul>
     </section>
@@ -226,13 +232,15 @@
       <div class="section-line">
         <h2><span class="lang-en">Blog</span><span class="lang-zh">博客</span></h2>
       </div>
-      <p class="page-desc"><span class="lang-en">Notes on inference systems and GPU performance.</span><span class="lang-zh">推理系统与 GPU 性能的学习笔记。</span></p>
+      <div class="lang-en lang-copy"><p class="page-desc">Notes on inference systems and GPU performance.</p></div>
+      <div class="lang-zh lang-copy"><p class="page-desc">推理系统与 GPU 性能的学习笔记。</p></div>
       <div class="notes-list">
         <a class="note-card" href="notes/vllm/">
           <span class="note-icon" aria-hidden="true">🧠</span>
           <span class="note-copy">
             <h3>vLLM</h3>
-            <p><span class="lang-en">PagedAttention, the scheduler, and how vLLM reserves KV cache.</span><span class="lang-zh">PagedAttention、调度器，以及 vLLM 怎么预留 KV cache。</span></p>
+            <div class="lang-en lang-copy"><p>PagedAttention, the scheduler, and how vLLM reserves KV cache.</p></div>
+            <div class="lang-zh lang-copy"><p>PagedAttention、调度器，以及 vLLM 怎么预留 KV cache。</p></div>
             <span class="note-tags"><span>vLLM</span><span>PagedAttention</span><span>KV Cache</span><span>GPU</span></span>
           </span>
         </a>
@@ -240,7 +248,8 @@
           <span class="note-icon" aria-hidden="true">⚡</span>
           <span class="note-copy">
             <h3>DeepEP</h3>
-            <p><span class="lang-en">High-throughput and low-latency MoE kernels: NVLink, RDMA, and overlap.</span><span class="lang-zh">高吞吐和低延迟两套 MoE 通信内核：NVLink、RDMA，以及计算通信重叠。</span></p>
+            <div class="lang-en lang-copy"><p>High-throughput and low-latency MoE kernels: NVLink, RDMA, and overlap.</p></div>
+            <div class="lang-zh lang-copy"><p>高吞吐和低延迟两套 MoE 通信内核：NVLink、RDMA，以及计算通信重叠。</p></div>
             <span class="note-tags"><span>DeepEP</span><span>MoE</span><span>NVLink</span><span>RDMA</span></span>
           </span>
         </a>
@@ -256,7 +265,8 @@
       </picture>
       <div class="mountain-content">
         <h2><span class="lang-en">Keep in touch</span><span class="lang-zh">保持联系</span></h2>
-        <p class="mountain-sub"><span class="lang-en">Questions and conversations are welcome.</span><span class="lang-zh">欢迎来信交流。</span></p>
+        <div class="lang-en lang-copy"><p class="mountain-sub">Questions and conversations are welcome.</p></div>
+        <div class="lang-zh lang-copy"><p class="mountain-sub">欢迎来信交流。</p></div>
         <div class="mountain-actions">
           <a href="mailto:kroot100@gmail.com" class="mountain-cta">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>

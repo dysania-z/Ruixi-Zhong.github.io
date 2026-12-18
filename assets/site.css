@@ -1,0 +1,210 @@
+/* Site-specific layer on top of the academic homepage template. */
+
+html.lang-active-zh {
+  --site-font: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+}
+
+html.lang-active-en .lang-zh,
+html.lang-active-zh .lang-en {
+  display: none !important;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  flex: none;
+}
+
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 4px;
+  border-radius: 99px;
+  background: linear-gradient(125deg, #ffffff3b, #ffffff0d 55%, #ffffff26), var(--frost-tint, #1118203d);
+  border: 1px solid #ffffff70;
+  box-shadow: inset 0 1px 1px #ffffff61, inset 0 -1px 2px #ffffff40, 0 5px 14px #0002;
+  backdrop-filter: blur(6px) saturate(155%);
+  -webkit-backdrop-filter: blur(6px) saturate(155%);
+}
+
+.lang-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  border-radius: 99px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  font: 500 12px var(--site-font);
+  cursor: pointer;
+}
+
+.lang-toggle button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.portrait-frame > img {
+  object-position: 58% 68%;
+}
+
+#about,
+#research,
+#experience,
+#blog,
+#news,
+#awards {
+  scroll-margin-top: 128px;
+}
+
+
+.empty-note {
+  margin: 8px 0 0;
+  color: var(--secondary);
+  font-size: 16px;
+}
+
+#research .research-focus {
+  margin: 4px 0 0;
+  color: var(--secondary);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+#awards ul {
+  overflow: visible;
+}
+
+#awards li {
+  white-space: normal;
+  width: auto;
+  align-items: baseline;
+}
+
+#toast.toast-message {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translate(-50%, -12px);
+  background: rgba(255, 255, 255, 0.92);
+  color: #222;
+  padding: 8px 16px;
+  border-radius: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+#toast.toast-message.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+html[data-theme="dark"] #toast.toast-message {
+  background: rgba(34, 34, 34, 0.94);
+  color: #f3f3f2;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+#pdfModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(0, 0, 0, 0.45);
+  justify-content: center;
+  align-items: center;
+}
+
+#pdfModal.active {
+  display: flex;
+}
+
+#pdfModal .pdf-container {
+  position: relative;
+  width: 90%;
+  height: 90%;
+  max-width: 960px;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+#pdfModal .pdf-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+#pdfModal .pdf-topbar span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#pdfModal .pdf-topbar a {
+  font-size: 13px;
+  color: var(--link);
+  white-space: nowrap;
+}
+
+#pdfModal iframe {
+  width: 100%;
+  height: calc(100% - 40px);
+  border: none;
+  background: #fff;
+}
+
+#pdfModal .pdf-close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--ink);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+  .lang-toggle {
+    height: 38px;
+    padding: 3px;
+  }
+  .lang-toggle button {
+    height: 32px;
+    min-width: 30px;
+    padding: 0 7px;
+  }
+}
+
+@media (max-width: 440px) {
+  .header-tools {
+    gap: 4px;
+  }
+  .lang-toggle,
+  .theme-toggle {
+    height: 36px;
+  }
+  .lang-toggle button {
+    height: 28px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}

@@ -1,7 +1,32 @@
----
-layout: prompt
-title: 404 - Page Not Found
----
-<h1 class="mt-5">404</h1>
-<p class="lead">The requested page could not be found.</p>
-<p><a href="{{ '/' | relative_url }}">Go home</a></p>
+<!DOCTYPE html>
+<html lang="en" class="lang-active-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404</title>
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="stylesheet" href="assets/academic-glass.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    try {
+      var lang = localStorage.getItem("site-lang") || "en";
+      var root = document.documentElement;
+      root.classList.remove("lang-active-en", "lang-active-zh");
+      if (lang === "zh") {
+        root.classList.add("lang-active-zh");
+        root.lang = "zh-CN";
+      } else {
+        root.classList.add("lang-active-en");
+        root.lang = "en";
+      }
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <main id="academic-content">
+    <h1>404</h1>
+    <p class="empty-note"><span class="lang-en">The requested page could not be found.</span><span class="lang-zh">找不到这个页面。</span></p>
+    <p><a href="./"><span class="lang-en">Back home</span><span class="lang-zh">返回首页</span></a></p>
+  </main>
+</body>
+</html>

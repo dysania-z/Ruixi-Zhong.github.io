@@ -1,20 +1,15 @@
 # Ruixi Zhong
 
-Personal academic homepage, built with [academic-homepage](https://github.com/luost26/academic-homepage).
+Personal homepage, adapted from [w-r-s/w-r-s.github.io](https://github.com/w-r-s/w-r-s.github.io).
 
 Live site: https://dysania-z.github.io/Ruixi-Zhong.github.io/
 
 ## Edit
 
-- Profile, education, and awards: `_data/profile.yml`
-- News: `_news/`
-- Projects: `_showcase/`
-- Portrait: `assets/images/photos/portrait.jpg`
-- CV: `assets/files/Ruixi-Zhong-CV.pdf`
+Page copy lives in `index.html`. Portrait, school logos, and the CV are in `images/` and `assets/files/`.
 
-## Preview locally
+## Preview
 
 ```bash
-bundle install
-bundle exec jekyll serve
+python3 -m http.server 8080
 ```

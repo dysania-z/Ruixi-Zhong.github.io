@@ -1,44 +1,376 @@
----
-layout: default
-title : Homepage
-navbar_title: Home
----
+<!DOCTYPE HTML>
+<html lang="en" class="lang-active-en">
+<head>
+  <meta charset="utf-8">
+  <title>Ruixi Zhong | 钟睿熙</title>
+  <meta name="author" content="Ruixi Zhong">
+  <meta name="description" content="Ruixi Zhong is a master's student at Sun Yat-sen University working on large-model inference acceleration.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="images/icon/mobius.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="stylesheet" href="assets/academic-glass.css">
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("wrs-theme") || "light";
+      var lang = localStorage.getItem("site-lang") || "en";
+      var root = document.documentElement;
+      root.classList.remove("lang-active-en", "lang-active-zh");
+      if (lang === "zh") {
+        root.classList.add("lang-active-zh");
+        root.lang = "zh-CN";
+        document.title = "钟睿熙 | Ruixi Zhong";
+      } else {
+        root.classList.add("lang-active-en");
+        root.lang = "en";
+      }
+    } catch (err) {}
+  </script>
+</head>
+<body>
+  <canvas id="whale-water" aria-hidden="true"></canvas>
+  <script defer src="assets/ascii-ocean.js"></script>
+  <div class="reading-progress" aria-hidden="true"></div>
 
-<div class="row">
-    <div class="col-lg-3 col-md-4">
-        {% include widgets/profile_card_mini.html %}
+  <header class="glass-header">
+    <a class="glass-monogram" href="#about" aria-label="Ruixi Zhong — home"><canvas width="96" height="96" aria-hidden="true">RZ.</canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="#about" aria-current="location"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+      <a href="#research"><span class="lang-en">Research</span><span class="lang-zh">研究</span></a>
+      <a href="#experience"><span class="lang-en">Experience</span><span class="lang-zh">经历</span></a>
+      <a href="#blog"><span class="lang-en">Blog</span><span class="lang-zh">博客</span></a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
     </div>
-    <div class="col-lg-9 col-md-8">
-        <div class="row grid">
-            <div class="grid-sizer col-1"></div>
+  </header>
 
-            <div class="p-2 grid-item col-12">
-                {% include widgets/profile_card_bio_only.html %}
+  <section id="about" class="profile" aria-labelledby="profile-name">
+    <aside>
+      <div class="portrait-frame">
+        <img src="images/my/portrait.jpg" alt="Ruixi Zhong">
+        <nav class="portrait-dock" aria-label="Contact and profiles">
+          <a id="email-copy" class="email-link" href="mailto:kroot100@gmail.com" data-hint="Email" aria-label="Copy email" title="Click to copy email">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+          </a>
+          <a href="assets/files/Ruixi-Zhong-CV.pdf" data-hint="CV" aria-label="CV">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+              <path d="M14 2v6h6"></path>
+              <path d="M8 13h8"></path>
+              <path d="M8 17h5"></path>
+            </svg>
+          </a>
+          <a href="https://github.com/dysania-z" target="_blank" rel="noopener noreferrer" data-hint="GitHub" aria-label="GitHub">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path>
+            </svg>
+          </a>
+        </nav>
+      </div>
+      <div class="profile-meta">
+        <a href="mailto:kroot100@gmail.com">kroot100@gmail.com</a>
+      </div>
+    </aside>
+    <div class="biography">
+      <div class="profile-names">
+        <h1 id="profile-name">Ruixi Zhong</h1>
+        <button type="button" id="bio-copy" title="Copy a short bio">
+          <span class="lang-en">钟睿熙</span><span class="lang-zh">钟睿熙</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
+        </button>
+      </div>
+      <div class="lang-en">
+        <p>
+          I am a master's student in Computer Science and Technology at the
+          <a href="https://arcsysu.tech/people" target="_blank" rel="noopener">arcSYSu</a> lab,
+          <img src="images/experience/sysu.png" alt="">
+          <a href="https://www.sysu.edu.cn/" target="_blank" rel="noopener">Sun Yat-sen University</a>,
+          supervised by Associate Professor
+          <a href="https://arcsysu.tech/people" target="_blank" rel="noopener">Xianwei Zhang</a>.
+          Before that, I received my B.Eng. degree in Computer Science and Technology from
+          <a href="https://www.hnu.edu.cn/" target="_blank" rel="noopener">Hunan University</a>.
+        </p>
+        <p>
+          My current research is on accelerating large-model inference, with a focus on inference-framework optimization and GPU performance.
+          I have hands-on experience across the execution path, from engine scheduling and operator execution to GPU memory access and multi-GPU communication.
+          I mainly develop in C++, Python, and CUDA, and I follow the internals of inference frameworks such as SGLang and vLLM.
+        </p>
+      </div>
+      <div class="lang-zh">
+        <p>
+          我目前是
+          <img src="images/experience/sysu.png" alt="">
+          <a href="https://www.sysu.edu.cn/" target="_blank" rel="noopener">中山大学</a>
+          <a href="https://arcsysu.tech/people" target="_blank" rel="noopener">arcSYSu</a>
+          实验室计算机科学与技术专业的硕士研究生，导师是
+          <a href="https://arcsysu.tech/people" target="_blank" rel="noopener">张献伟</a>副教授。此前，我于
+          <a href="https://www.hnu.edu.cn/" target="_blank" rel="noopener">湖南大学</a>
+          计算机科学与技术专业获得工学学士学位。
+        </p>
+        <p>
+          目前我主要研究大模型推理加速，重点关注推理框架优化和 GPU 性能优化。从推理引擎调度、算子执行，到 GPU 访存和多卡通信，整个执行链路我都有相应的实践经验。开发上我主要使用 C++、Python 和 CUDA，也持续关注 SGLang、vLLM 等推理框架的底层实现。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main id="academic-content">
+    <section id="news" class="reading-section">
+      <div class="section-line">
+        <h2><span class="lang-en">News</span><span class="lang-zh">近况</span></h2>
+      </div>
+      <ul class="updates">
+        <li class="news-entry">
+          <time class="news-date-badge" datetime="2026-12"><span class="lang-en">Dec. 2026</span><span class="lang-zh">2026.12</span></time>
+          <span>
+            <span class="lang-en">Joined <span class="news-highlight"><span class="news-label"><img src="images/experience/xiaomi.png" alt="" width="16" height="16"> Xiaomi</span></span> as an intern on large language model training and inference optimization.</span>
+            <span class="lang-zh">作为大模型训练与推理优化实习生加入<span class="news-highlight"><span class="news-label"><img src="images/experience/xiaomi.png" alt="" width="16" height="16"> 小米</span></span>。</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="research" class="reading-section">
+      <div class="section-line">
+        <h2><span class="lang-en">Research</span><span class="lang-zh">研究</span></h2>
+      </div>
+      <p class="research-focus lang-en">
+        I work on accelerating large-model inference, mainly through inference-framework optimization and GPU performance.
+        The path I care about runs from engine scheduling and operator execution to GPU memory access and multi-GPU communication.
+      </p>
+      <p class="research-focus lang-zh">
+        我的研究集中在大模型推理加速，主要从推理框架优化和 GPU 性能入手。关注的执行链路包括引擎调度、算子执行、GPU 访存和多卡通信。
+      </p>
+      <p class="empty-note"><span class="lang-en">Publications coming soon.</span><span class="lang-zh">论文敬请期待。</span></p>
+    </section>
+
+    <section id="experience" class="page-section experience-section" aria-labelledby="experience-title">
+      <h2 id="experience-title"><span class="lang-en">Experience</span><span class="lang-zh">经历</span></h2>
+      <ol class="experience-list">
+        <li class="experience-item">
+          <img class="experience-logo" src="images/experience/xiaomi.png" alt="Xiaomi" width="88" height="72">
+          <div class="experience-details">
+            <div class="experience-header">
+              <h3><span class="lang-en">Xiaomi</span><span class="lang-zh">小米</span></h3>
+              <span class="experience-date"><time datetime="2026-12">2026.12</time> – <span class="experience-current"><span class="lang-en">Present</span><span class="lang-zh">至今</span></span></span>
             </div>
-
-            {% if site.data.display.homepage.show_experience %}
-            <div class="p-2 grid-item col-12">
-                {% include widgets/experience_card.html %}
+            <p class="experience-role">
+              <span class="lang-en">Intern, large language model training and inference optimization</span>
+              <span class="lang-zh">大模型训练与推理优化实习生</span>
+            </p>
+          </div>
+        </li>
+        <li class="experience-item">
+          <img class="experience-logo" src="images/experience/sysu.png" alt="Sun Yat-sen University" width="88" height="72">
+          <div class="experience-details">
+            <div class="experience-header">
+              <h3><a href="https://www.sysu.edu.cn/" target="_blank" rel="noopener"><span class="lang-en">Sun Yat-sen University</span><span class="lang-zh">中山大学</span></a></h3>
+              <span class="experience-date"><time datetime="2026-09">2026.09</time> – <span class="experience-current"><span class="lang-en">Present</span><span class="lang-zh">至今</span></span></span>
             </div>
-            {% endif %}
-
-            {% if site.data.display.homepage.show_news %}
-            {% assign count_news = site.news | size %}
-            {% if count_news > 0 %}
-            <div class="p-2 grid-item col-12">
-                {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+            <p class="experience-role">
+              <span class="lang-en">Graduate Student, Computer Science and Technology</span>
+              <span class="lang-zh">计算机科学与技术 研究生</span>
+            </p>
+          </div>
+        </li>
+        <li class="experience-item">
+          <img class="experience-logo" src="images/experience/hnu.png" alt="Hunan University" width="88" height="72">
+          <div class="experience-details">
+            <div class="experience-header">
+              <h3><a href="https://www.hnu.edu.cn/" target="_blank" rel="noopener"><span class="lang-en">Hunan University</span><span class="lang-zh">湖南大学</span></a></h3>
+              <span class="experience-date"><time datetime="2022-09">2022.09</time> – <time datetime="2026-06">2026.06</time></span>
             </div>
-            {% endif %}
-            {% endif %}
+            <p class="experience-role">
+              <span class="lang-en">B.E. in Computer Science and Technology</span>
+              <span class="lang-zh">计算机科学与技术 本科</span>
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-        {% if site.data.display.homepage.show_selected_publications %}
-        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-        {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-        %}
-        {% endif %}
+    <section id="awards" class="page-section" aria-labelledby="awards-title">
+      <h2 id="awards-title"><span class="lang-en">Awards and Honors</span><span class="lang-zh">荣誉与奖励</span></h2>
+      <ul aria-labelledby="awards-title">
+        <li>
+          <time datetime="2024">2024</time>
+          <span><span class="lang-en">First Prize, National College Student IoT Design Competition</span><span class="lang-zh">全国大学生物联网设计竞赛一等奖</span></span>
+        </li>
+        <li>
+          <time datetime="2024">2024</time>
+          <span><span class="lang-en">CSC overseas exchange qualification (30 selected from 116 Project 211 universities)</span><span class="lang-zh">国家留学基金委公派交流资格（全国 30 人 / 116 所 211 院校遴选）</span></span>
+        </li>
+        <li>
+          <time></time>
+          <span><span class="lang-en">First- and Second-class Academic Scholarships, Sun Yat-sen University and Hunan University</span><span class="lang-zh">中山大学、湖南大学一二等学业奖学金若干</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="blog" class="reading-section">
+      <div class="section-line">
+        <h2><span class="lang-en">Blog</span><span class="lang-zh">博客</span></h2>
+      </div>
+      <p class="empty-note"><span class="lang-en">Coming soon.</span><span class="lang-zh">敬请期待。</span></p>
+    </section>
+  </main>
+
+  <section class="mountain-footer" aria-label="Footer landscape">
+    <div class="mountain-stage">
+      <picture id="random-mountain-picture">
+        <source type="image/webp" srcset="images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w" sizes="100vw">
+        <img class="mountain-img" src="images/experience/background.jpeg" alt="" loading="lazy" decoding="async">
+      </picture>
+      <div class="mountain-content">
+        <h2><span class="lang-en">Keep in touch</span><span class="lang-zh">保持联系</span></h2>
+        <p class="mountain-sub"><span class="lang-en">Questions and conversations are welcome.</span><span class="lang-zh">欢迎来信交流。</span></p>
+        <div class="mountain-actions">
+          <a href="mailto:kroot100@gmail.com" class="mountain-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span><span class="lang-en">Get in Touch</span><span class="lang-zh">联系我</span></span>
+          </a>
         </div>
+        <p class="mountain-footnote">
+          <span>Ruixi Zhong | 钟睿熙</span>
+          <span class="mountain-updated"><span class="lang-en">Last updated: December 18, 2026.</span><span class="lang-zh">最近更新：2026年12月。</span></span>
+          <span class="mountain-template">
+            <span class="lang-en">Layout adapted from</span><span class="lang-zh">版式改编自</span>
+            <a href="https://github.com/w-r-s/w-r-s.github.io">w-r-s.github.io</a>.
+          </span>
+        </p>
+      </div>
     </div>
-</div>
+  </section>
+
+  <button id="backToTop" onclick="scrollToTop()" title="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+  <div id="toast" class="toast-message" role="status"></div>
+
+  <div id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-container">
+      <div class="pdf-topbar">
+        <span id="pdfModalTitle"></span>
+        <a id="cvDownload" href="assets/files/Ruixi-Zhong-CV.pdf" download><span class="lang-en">Download</span><span class="lang-zh">下载</span></a>
+        <button class="pdf-close-btn" id="pdfModalClose" type="button" aria-label="Close preview">&times;</button>
+      </div>
+      <iframe id="pdfModalFrame" title="PDF preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById("pdfModal");
+      var frame = document.getElementById("pdfModalFrame");
+      var title = document.getElementById("pdfModalTitle");
+      var closeBtn = document.getElementById("pdfModalClose");
+      function openPdf(url) {
+        title.textContent = decodeURIComponent(url.split("/").pop());
+        frame.src = url;
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus({ preventScroll: true });
+      }
+      function closePdf() {
+        modal.classList.remove("active");
+        frame.removeAttribute("src");
+        document.body.style.overflow = "";
+      }
+      closeBtn.addEventListener("click", closePdf);
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) closePdf();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closePdf();
+      });
+      document.addEventListener("click", function (event) {
+        var link = event.target.closest('a[href$=".pdf"]');
+        if (!link || link.hasAttribute("download")) return;
+        var href = link.getAttribute("href");
+        if (href && !href.startsWith("http")) {
+          event.preventDefault();
+          openPdf(href);
+        }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById("backToTop");
+      window.addEventListener("scroll", function () {
+        btn.classList.toggle("visible", window.scrollY > 300);
+      });
+      window.scrollToTop = function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    })();
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+  <script>
+    (function () {
+      var picture = document.getElementById("random-mountain-picture");
+      if (!picture) return;
+      var source = picture.querySelector("source");
+      var image = picture.querySelector("img");
+      var landscapes = [
+        {
+          fallback: "images/experience/background.jpeg",
+          webp: "images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w"
+        },
+        { fallback: "images/experience/footer-fjord.webp", focus: "32%" },
+        { fallback: "images/experience/footer-dunes.webp", focus: "63%" },
+        { fallback: "images/experience/footer-coast.webp", focus: "17%" },
+        { fallback: "images/experience/footer-rings.webp", focus: "84%" },
+        { fallback: "images/experience/footer-forest.webp", focus: "30%" },
+        { fallback: "images/experience/footer-volcano.webp", focus: "86%" },
+        { fallback: "images/experience/footer-bamboo.webp", focus: "18%" },
+        { fallback: "images/experience/footer-whale.webp", focus: "22%" }
+      ];
+      var key = "footer-landscapes-seen-v2";
+      var seen = [];
+      try {
+        var saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved)) seen = saved;
+      } catch (err) {}
+      var choices = landscapes.filter(function (item) { return seen.indexOf(item.fallback) === -1; });
+      if (!choices.length) {
+        var last = seen[seen.length - 1];
+        choices = landscapes.filter(function (item) { return item.fallback !== last; });
+        seen = [];
+      }
+      var selected = choices[Math.floor(Math.random() * choices.length)];
+      seen.push(selected.fallback);
+      try { localStorage.setItem(key, JSON.stringify(seen)); } catch (err) {}
+      image.style.objectPosition = (selected.focus || "50%") + " center";
+      image.src = selected.fallback;
+      if (selected.webp) {
+        source.srcset = selected.webp;
+      } else {
+        source.removeAttribute("srcset");
+      }
+    })();
+  </script>
+  <script src="assets/academic-glass.js?v=2"></script>
+  <script src="assets/site-lang.js"></script>
+</body>
+</html>
